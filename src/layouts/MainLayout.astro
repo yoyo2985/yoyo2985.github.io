@@ -5,26 +5,38 @@ import Footer from "../components/Footer.astro";
 import "../styles/global.css";
 
 const {
-  title = "Yoyo · AI × Engineering",
-  description = "Yoyo 的个人研究与工程作品集：医学影像 AI、深度学习与智能制造。",
+  title = "钟子悠 Ziyou Zhong · 学术主页",
+  description = "钟子悠 (Ziyou Zhong)，同济大学智能制造工程本科生（Rank 1/51），研究方向涵盖多模态感知、医学影像 AI、时序建模与具身智能系统。",
   hideChrome = false,
 } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light" data-language="zh">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#07110f" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <script is:inline>
       (() => {
-        const mode = localStorage.getItem('yoyo-theme') || 'system';
+        const params = new URLSearchParams(window.location.search);
+        const queryLang = params.get('lang');
+        if (queryLang === 'en' || queryLang === 'zh') {
+          localStorage.setItem('yoyo-language', queryLang);
+        }
+        const mode = localStorage.getItem('yoyo-theme') || 'light';
         const language = localStorage.getItem('yoyo-language') || 'zh';
         const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const resolved = mode === 'system' ? (dark ? 'dark' : 'light') : mode;
         document.documentElement.dataset.themeMode = mode;
-        document.documentElement.dataset.theme = mode === 'system' ? (dark ? 'dark' : 'light') : mode;
+        document.documentElement.dataset.theme = resolved;
         document.documentElement.dataset.language = language;
         document.documentElement.lang = language === 'en' ? 'en' : 'zh-CN';
       })();
@@ -43,7 +55,10 @@ const {
     </script>
   </head>
   <body>
-    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <a class="skip-link" href="#main-content">
+      <span class="lang-zh">跳到主要内容</span>
+      <span class="lang-en">Skip to main content</span>
+    </a>
     <div class="page-progress" aria-hidden="true"><span></span></div>
     {!hideChrome && <Navbar />}
     <main id="main-content" transition:animate="fade"><slot /></main>
@@ -69,7 +84,7 @@ const {
               observer.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.12 });
+        }, { threshold: 0.08 });
         targets.forEach((item) => observer.observe(item));
       };
       document.addEventListener('astro:page-load', setupPage);

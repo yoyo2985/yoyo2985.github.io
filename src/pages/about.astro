@@ -1,45 +1,406 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
-import { ArrowUpRight, Award, Blocks, Compass, GraduationCap } from "@lucide/astro";
+import { ArrowRight, Award, Blocks, Compass, GraduationCap } from "@lucide/astro";
+
 const values = [
-  {no:"01",title:"从问题出发",en:"Problem first",text:"先确认问题值得解决，再决定模型、数据和工程路径。",Icon:Compass},
-  {no:"02",title:"跨过学科边界",en:"Cross disciplines",text:"医学、AI 与机械不是三座孤岛，而是可以彼此解释的系统。",Icon:Blocks},
-  {no:"03",title:"让结果可验证",en:"Make it testable",text:"用实验、图表、结构和文档，让想法能够被复现、被讨论。",Icon:Award},
+  {
+    no: "01",
+    zhTitle: "从真实系统约束出发",
+    enTitle: "Problem & Constraint First",
+    zhText: "先定义临床或物理系统的真实约束与评价单位，建立可运行的最小基线，再决定模型与工程路线。",
+    enText: "Start from real physical or clinical constraints, define the unit of evaluation, and establish runnable baselines before scaling models.",
+    Icon: Compass,
+  },
+  {
+    no: "02",
+    zhTitle: "跨层与跨学科连接",
+    enTitle: "Cross-Disciplinary Synthesis",
+    zhText: "将机械力学、FPGA 硬件逻辑、深度学习表征与医学影像分析放在同一系统视角下相互印证。",
+    enText: "Connect mechanics, FPGA RTL logic, deep representation learning, and medical imaging within one coherent systems framework.",
+    Icon: Blocks,
+  },
+  {
+    no: "03",
+    zhTitle: "对照实验与可验证输出",
+    enTitle: "Controlled & Verifiable Results",
+    zhText: "通过固定划分对照、逐位定点校验、阴性压力测试与真机时延测量，让每个结论都可回放、可检验。",
+    enText: "Use fixed-split ablations, bit-exact fixed-point checks, negative stress tests, and edge latency profiling so every claim is reproducible.",
+    Icon: Award,
+  },
+];
+
+const trajectory = [
+  {
+    time: "2024.09",
+    zhTitle: "进入同济大学",
+    enTitle: "Entered Tongji University",
+    zhDesc: "机械工程与机器人学院 · 智能制造工程专业，大一综合绩点 5.0（大类 284 人排名第一）。",
+    enDesc: "B.Eng. in Intelligent Manufacturing Engineering; ranked 1st out of 284 students in freshman year (GPA 5.0/5.0).",
+    tagZh: "学业起点",
+    tagEn: "Foundation",
+  },
+  {
+    time: "2025",
+    zhTitle: "将时序与机器学习引入工程与医学",
+    enTitle: "Time-Series & Medical AI Research",
+    zhDesc: "主持 NASA C-MAPSS 航空发动机 RUL 预测（入选国豪论坛口头汇报），并牵头国家级大创肺癌脑膜转移 MRI 智能预测项目。",
+    enDesc: "Led NASA C-MAPSS aero-engine RUL forecasting (Guohao Forum Oral) and National Innovation MRI project for lung cancer LM.",
+    tagZh: "科研展开",
+    tagEn: "Research",
+  },
+  {
+    time: "2026",
+    zhTitle: "走向多模态感知与具身智能系统",
+    enTitle: "Multimodal Perception & Embodied Systems",
+    zhDesc: "先修上海创智学院《具身智能机器人系统》，主导下肢外骨骼视觉–语音融合决策研究，并完成 EG4S20 FPGA 语音机器人逐位定点闭环验证。",
+    enDesc: "Completed SII Embodied Robotics honors course; leading lower-limb exoskeleton multimodal decision and FPGA bit-exact voice-control systems.",
+    tagZh: "当前主线",
+    tagEn: "Current Focus",
+  },
 ];
 ---
-<MainLayout title="关于 Yoyo" description="认识 Yoyo：同济大学智能制造工程本科生，关注医学 AI、深度学习与机器人。">
-  <header class="about-hero section-shell">
-    <div class="portrait-mark" aria-hidden="true"><span>𝒴</span><small>2024—NOW</small></div>
-    <div class="about-intro"><span class="eyebrow">ABOUT / YOYO</span><h1>在工程与智能之间，<br />寻找真实问题的<span>新解法。</span></h1><p>我是同济大学智能制造工程专业本科生 Yoyo。我的学习轨迹从机械与数学出发，逐渐延伸到深度学习、医学影像和具身智能。</p><p>我享受把一个模糊问题拆成清晰路径的过程：理解场景、组织数据、建立模型、验证结果，再把它讲给别人听。</p></div>
-  </header>
 
-  <section class="beliefs section-shell">
-    <div class="section-heading" data-reveal><div><span class="eyebrow">HOW I WORK</span><h2>我的工作方式</h2></div><p>技术会不断变化，但理解问题、连接知识和验证结果，是我希望长期保留的能力。</p></div>
-    <div class="belief-grid">{values.map(({no,title,en,text,Icon}) => <article data-reveal><div><span>{no}</span><Icon size={25} strokeWidth={1.5} /></div><h3>{title}</h3><p class="value-en">{en}</p><p>{text}</p></article>)}</div>
-  </section>
-
-  <section class="timeline section-shell" data-reveal>
-    <div class="timeline-head"><span class="eyebrow">LEARNING PATH</span><h2>一条仍在延伸的轨迹</h2></div>
-    <div class="timeline-list">
-      <article><time>2024</time><div><h3>进入同济大学</h3><p>智能制造工程 · 机械工程与机器人学院</p></div><span>专业起点</span></article>
-      <article><time>2024至今</time><div><h3>打牢数学与工程基础</h3><p>四学期绩点 5.0 / 5.0 / 4.88 / 4.78，智能制造类专业第一。</p></div><span>国家奖学金</span></article>
-      <article><time>2025至今</time><div><h3>把 AI 带入工程问题</h3><p>航空发动机 RUL、3D 打印质量控制、数学建模与机械创新。</p></div><span>研究实践</span></article>
-      <article><time>NOW</time><div><h3>走向医学 AI 与具身智能</h3><p>聚焦 MRI、多模态深度学习、可解释 AI 与机器人系统。</p></div><span>持续探索</span></article>
+<MainLayout title="个人简介与研究理念 · 钟子悠" description="认识钟子悠：同济大学智能制造工程本科生，关注多模态感知、医学影像 AI 与具身智能。">
+  <section class="about-hero section-shell">
+    <div class="about-card">
+      <div class="about-text">
+        <span class="eyebrow">ABOUT / BIOGRAPHY</span>
+        <h1>
+          <span class="lang-zh">在物理系统与智能算法之间，<br />构建<span>可验证的</span>闭环研究。</span>
+          <span class="lang-en">Building <span>verifiable</span> intelligence across physical and clinical systems.</span>
+        </h1>
+        <p>
+          <span class="lang-zh">
+            我是<strong>钟子悠（Yoyo）</strong>，同济大学机械工程与机器人学院智能制造工程专业 2024 级本科生（GPA 4.92/5.00，专业排名 1/51，连续两年获国家奖学金）。
+          </span>
+          <span class="lang-en">
+            I am <strong>Ziyou (Yoyo) Zhong</strong>, an undergraduate in Intelligent Manufacturing Engineering at Tongji University (GPA 4.92/5.00, Rank 1/51, 2× National Scholarship).
+          </span>
+        </p>
+        <p>
+          <span class="lang-zh">
+            我的研究兴趣聚焦于<strong>多模态观测、动作验证与机器人适应</strong>。在下肢外骨骼与 FPGA 语音机器人项目中，我将感知、意图校验与控制接口连接起来；在肺癌脑膜转移 MRI 与航空发动机寿命预测中，我深入实践表征适配、时序建模与受控对照实验。我希望让感知、决策与执行之间的关系能够被清晰记录、回放和检验。
+          </span>
+          <span class="lang-en">
+            My research centers on <strong>multimodal observation, action validation, and robot adaptation</strong>. Across lower-limb exoskeletons, FPGA robotics, brain MRI adaptation, and aero-engine RUL forecasting, I focus on connecting perception, intent verification, and physical feedback with controlled, reproducible experiments.
+          </span>
+        </p>
+      </div>
+      <div class="about-photo">
+        <img src="/images/portrait.jpg" alt="钟子悠 Ziyou Zhong" />
+      </div>
     </div>
   </section>
 
-  <section class="honors section-shell" data-reveal>
-    <div><GraduationCap size={32} strokeWidth={1.4} /><span class="eyebrow">HIGHLIGHTS</span><h2>荣誉只是坐标，<br />下一步仍然向前。</h2></div>
-    <ul><li><span>01</span><strong>国家奖学金</strong><small>2024-2025；2025-2026连续两个学年</small></li><li><span>02</span><strong>中国大学生数学竞赛</strong><small>上海市一等奖</small></li><li><span>03</span><strong>国际工程力学奥林匹克竞赛</strong><small>个人二等奖 · 团体三等奖</small></li><li><span>04</span><strong>国创赛校内选拔</strong><small>金奖 · 国家级立项</small></li></ul>
+  <section class="section-shell beliefs-sec" data-reveal>
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">HOW I WORK</span>
+        <h2>
+          <span class="lang-zh">我的科研工作习惯</span>
+          <span class="lang-en">Research Principles</span>
+        </h2>
+      </div>
+      <p>
+        <span class="lang-zh">先明确任务与数据单位，再通过匹配对照定位模块作用。</span>
+        <span class="lang-en">Define the task unit clearly, then isolate every module's effect through matched controls.</span>
+      </p>
+    </div>
+
+    <div class="belief-grid">
+      {values.map(({ no, zhTitle, enTitle, zhText, enText, Icon }) => (
+        <article class="belief-card">
+          <div class="belief-top">
+            <span>{no}</span>
+            <Icon size={20} />
+          </div>
+          <h3>
+            <span class="lang-zh">{zhTitle}</span>
+            <span class="lang-en">{enTitle}</span>
+          </h3>
+          <p>
+            <span class="lang-zh">{zhText}</span>
+            <span class="lang-en">{enText}</span>
+          </p>
+        </article>
+      ))}
+    </div>
   </section>
 
-  <section class="about-cta section-shell" data-reveal><p>想继续了解我的具体实践？</p><h2>从一个项目开始。</h2><a class="button-primary" href="/research">打开项目档案 <ArrowUpRight size={18} /></a></section>
+  <section class="section-shell timeline-sec" data-reveal>
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">ACADEMIC TRAJECTORY</span>
+        <h2>
+          <span class="lang-zh">学习与研究轨迹</span>
+          <span class="lang-en">Academic Trajectory</span>
+        </h2>
+      </div>
+    </div>
+
+    <div class="timeline-card">
+      {trajectory.map((item) => (
+        <article class="timeline-row">
+          <time>{item.time}</time>
+          <div>
+            <h3>
+              <span class="lang-zh">{item.zhTitle}</span>
+              <span class="lang-en">{item.enTitle}</span>
+            </h3>
+            <p>
+              <span class="lang-zh">{item.zhDesc}</span>
+              <span class="lang-en">{item.enDesc}</span>
+            </p>
+          </div>
+          <span class="t-badge">
+            <span class="lang-zh">{item.tagZh}</span>
+            <span class="lang-en">{item.tagEn}</span>
+          </span>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-shell cta-sec" data-reveal>
+    <div class="cta-box">
+      <GraduationCap size={26} />
+      <h2>
+        <span class="lang-zh">进一步了解我的项目与完整简历</span>
+        <span class="lang-en">Explore Detailed Projects or Full CV</span>
+      </h2>
+      <div class="cta-actions">
+        <a class="button-primary" href="/research">
+          <span class="lang-zh">浏览科研项目</span>
+          <span class="lang-en">Research Archive</span>
+          <ArrowRight size={15} />
+        </a>
+        <a class="button-secondary" href="/resume">
+          <span class="lang-zh">阅读学术简历</span>
+          <span class="lang-en">Curriculum Vitae</span>
+        </a>
+      </div>
+    </div>
+  </section>
 </MainLayout>
 
 <style>
-  .about-hero{display:grid;grid-template-columns:.48fr 1.2fr;gap:clamp(45px,8vw,120px);align-items:center;padding-top:160px;padding-bottom:120px}.portrait-mark{position:relative;display:grid;place-items:center;aspect-ratio:1;border:1px solid var(--line);border-radius:50%;background:radial-gradient(circle,rgba(201,255,95,.14),transparent 65%)}.portrait-mark::before,.portrait-mark::after{content:"";position:absolute;border:1px solid rgba(117,230,208,.18);border-radius:50%;inset:12%;animation:spin 18s linear infinite}.portrait-mark::after{inset:25%;border-style:dashed;animation-direction:reverse}.portrait-mark span{font:850 clamp(90px,14vw,210px)/1 var(--display);letter-spacing:-.08em;color:var(--acid)}.portrait-mark small{position:absolute;bottom:10%;font:500 9px var(--mono);letter-spacing:.16em;color:var(--muted)}.about-intro h1{margin:20px 0 30px;font:760 clamp(48px,7vw,92px)/.94 var(--display);letter-spacing:-.065em}.about-intro h1 span{color:var(--acid)}.about-intro>p{max-width:760px;color:var(--muted);font-size:18px;line-height:1.9}.beliefs{padding-top:90px;padding-bottom:120px;border-top:1px solid var(--line)}.belief-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.belief-grid article{min-height:320px;padding:25px;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:17px;background:rgba(16,30,26,.65)}.belief-grid article>div{display:flex;justify-content:space-between;color:var(--acid)}.belief-grid article>div span{font:600 10px var(--mono)}.belief-grid h3{margin:auto 0 0;font:700 30px/1.1 var(--display);letter-spacing:-.035em}.belief-grid .value-en{margin:5px 0 15px;color:var(--cyan);font:500 11px var(--mono);text-transform:uppercase}.belief-grid article>p:last-child{margin:0;color:var(--muted)}.timeline{display:grid;grid-template-columns:.65fr 1.35fr;gap:70px;padding-top:100px;padding-bottom:120px;border-top:1px solid var(--line)}.timeline-head h2{margin:15px 0;font:730 clamp(38px,5vw,64px)/1 var(--display);letter-spacing:-.05em}.timeline-list{border-top:1px solid var(--line)}.timeline-list article{display:grid;grid-template-columns:80px 1fr auto;gap:18px;padding:27px 0;border-bottom:1px solid var(--line)}.timeline-list time{font:600 10px var(--mono);color:var(--acid)}.timeline-list h3{margin:0;font-size:19px}.timeline-list p{margin:5px 0 0;color:var(--muted);font-size:14px}.timeline-list article>span{color:var(--cyan);font:500 10px var(--mono)}.honors{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px;padding:90px 0 120px;border-top:1px solid var(--line)}.honors>div>svg{display:block;margin-bottom:30px;color:var(--acid)}.honors h2{margin:18px 0 0;font:730 clamp(38px,5vw,64px)/1 var(--display);letter-spacing:-.05em}.honors ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}.honors li{display:grid;grid-template-columns:35px 1fr auto;gap:14px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}.honors li span{font:600 10px var(--mono);color:var(--acid)}.honors li strong{font-size:15px}.honors li small{color:var(--muted)}.about-cta{padding:100px 0 120px;border-top:1px solid var(--line);text-align:center}.about-cta p{color:var(--muted)}.about-cta h2{margin:0 0 30px;font:760 clamp(55px,9vw,115px)/1 var(--display);letter-spacing:-.07em}
-  @keyframes spin{to{transform:rotate(1turn)}}@media(max-width:820px){.about-hero,.timeline,.honors{grid-template-columns:1fr}.portrait-mark{width:min(320px,80vw)}.belief-grid{grid-template-columns:1fr}.belief-grid article{min-height:240px}.timeline,.honors{gap:38px}}@media(max-width:520px){.about-hero{padding-top:115px}.timeline-list article{grid-template-columns:70px 1fr}.timeline-list article>span{grid-column:2}.honors li{grid-template-columns:28px 1fr}.honors li small{grid-column:2}}
-  .portrait-mark span{font-family:"Palace Script MT","Brush Script MT","Segoe Script",cursive;font-weight:400;letter-spacing:0;transform:rotate(-7deg) translateY(-2%)}
-  .about-intro h1{font-size:clamp(46px,6.25vw,82px)}
-  .about-intro h1 span{white-space:nowrap}
+  .about-hero {
+    padding-top: 116px;
+    padding-bottom: 40px;
+  }
+
+  .about-card {
+    display: grid;
+    grid-template-columns: 1.48fr 0.52fr;
+    gap: 36px;
+    align-items: center;
+    padding: 36px;
+    border-radius: 26px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    backdrop-filter: blur(14px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .about-text h1 {
+    margin: 14px 0 18px;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(28px, 3.6vw, 42px);
+    line-height: 1.16;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .about-text h1 span {
+    background: var(--gradient-brand);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .about-text p {
+    margin: 0 0 14px;
+    font-size: 15.5px;
+    color: var(--ink-2);
+    line-height: 1.75;
+  }
+
+  .about-text p:last-child {
+    margin-bottom: 0;
+  }
+
+  .about-photo {
+    width: min(100%, 220px);
+    justify-self: center;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: #f8fafc;
+    aspect-ratio: 4 / 4.5;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .about-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 12%;
+    display: block;
+  }
+
+  .beliefs-sec,
+  .timeline-sec {
+    padding-top: 28px;
+    padding-bottom: 40px;
+  }
+
+  .belief-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .belief-card {
+    padding: 24px;
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .belief-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .belief-card h3 {
+    margin: 0 0 10px;
+    font-family: var(--display);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .belief-card p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--ink-2);
+    line-height: 1.7;
+  }
+
+  .timeline-card {
+    padding: 8px 28px;
+    border-radius: 22px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .timeline-row {
+    display: grid;
+    grid-template-columns: 90px 1fr auto;
+    gap: 20px;
+    align-items: start;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .timeline-row:last-child {
+    border-bottom: 0;
+  }
+
+  .timeline-row time {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .timeline-row h3 {
+    margin: 0 0 6px;
+    font-family: var(--display);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .timeline-row p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--ink-2);
+    line-height: 1.68;
+  }
+
+  .t-badge {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .cta-sec {
+    padding-top: 12px;
+    padding-bottom: 48px;
+  }
+
+  .cta-box {
+    padding: 36px;
+    border-radius: 24px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .cta-box svg {
+    color: var(--accent);
+  }
+
+  .cta-box h2 {
+    margin: 12px 0 22px;
+    font-family: var(--display);
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .cta-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 820px) {
+    .about-hero {
+      padding-top: 94px;
+    }
+    .about-card,
+    .belief-grid {
+      grid-template-columns: 1fr;
+    }
+    .about-card {
+      padding: 22px;
+    }
+    .about-photo {
+      max-width: 300px;
+    }
+    .timeline-row {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .t-badge {
+      width: fit-content;
+    }
+  }
 </style>

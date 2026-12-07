@@ -1,41 +1,444 @@
 ---
-import { ArrowDown, ArrowUpRight } from "@lucide/astro";
+import { ArrowRight, Check, Copy, Download, FileText, Mail } from "@lucide/astro";
+
+const interests = [
+  { zh: "多模态感知与融合", en: "Multimodal Perception" },
+  { zh: "具身智能与外骨骼", en: "Embodied AI & Exoskeletons" },
+  { zh: "医学影像 AI", en: "Medical Imaging AI" },
+  { zh: "时序建模与闭环控制", en: "Temporal & Control Systems" },
+];
+
+const metrics = [
+  {
+    value: "4.92 / 5.00",
+    zhLabel: "专业排名 1 / 51",
+    enLabel: "GPA · Rank 1 / 51",
+  },
+  {
+    value: "2×",
+    zhLabel: "国家奖学金 (2024–2026)",
+    enLabel: "National Scholarship",
+  },
+  {
+    value: "1st Author",
+    zhLabel: "国豪论坛口头汇报",
+    enLabel: "Guohao Forum Oral",
+  },
+  {
+    value: "Gold · 1st",
+    zhLabel: "国创金奖 · 数竞/统建省一",
+    enLabel: "Nat'l Gold · Math 1st",
+  },
+];
 ---
+
 <section class="hero">
-  <div class="hero-grid section-shell">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="section-shell hero-grid">
     <div class="hero-copy">
-      <div class="availability"><span></span> 同济大学 · 智能制造工程</div>
-      <p class="kicker">RESEARCHER / BUILDER / EXPLORER</p>
-      <h1><span>先把问题</span><br /><span class="accent">想清楚</span>，再动手。</h1>
-      <p class="lead">我是 Yoyo，在同济读智能制造。我现在主要做医学影像 AI、深度学习和机械设计，也会把这里当作自己的项目档案。</p>
+      <div class="status-pill">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span class="lang-zh">同济大学 · 机械工程与机器人学院 · 智能制造工程 2024级</span>
+        <span class="lang-en">Tongji University · B.Eng. in Intelligent Manufacturing (2024–2028)</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span class="lang-zh">
+          钟子悠 <span class="name-sub">Ziyou Zhong</span>
+        </span>
+        <span class="lang-en">
+          Ziyou Zhong <span class="name-sub">钟子悠</span>
+        </span>
+      </h1>
+
+      <p class="hero-role">
+        <span class="lang-zh">本科生科研人员 · 多模态观测、时序建模与可验证机器人决策</span>
+        <span class="lang-en">Undergraduate Researcher · Multimodal Perception, Temporal Modeling &amp; Verifiable Robot Decisions</span>
+      </p>
+
+      <p class="hero-bio">
+        <span class="lang-zh">
+          现就读于同济大学智能制造工程专业（GPA 4.92/5.00，专业第一）。我的研究主线是将<strong>物理系统理解、表征学习与闭环工程验证</strong>相结合，探索智能体如何依据连续观测与任务意图作出安全可靠的决策——实践涵盖下肢外骨骼视觉–语音融合、肺癌脑膜转移 MRI 多模态预测与自监督适配、航空发动机剩余寿命预测，以及 FPGA 语音闭环控制与逐位定点验证。
+        </span>
+        <span class="lang-en">
+          I am an undergraduate researcher in Intelligent Manufacturing at Tongji University (GPA 4.92/5.00, Rank 1/51). My research bridges <strong>physical systems, representation learning, and closed-loop verification</strong>—studying how intelligent systems align continuous observations with task intent across lower-limb exoskeletons, brain MRI representation adaptation, aero-engine RUL forecasting, and bit-exact FPGA robotics.
+        </span>
+      </p>
+
+      <div class="interest-tags" aria-label="Research Interests">
+        {interests.map((item) => (
+          <span class="interest-pill">
+            <span class="lang-zh">{item.zh}</span>
+            <span class="lang-en">{item.en}</span>
+          </span>
+        ))}
+      </div>
+
       <div class="hero-actions">
-        <a class="button-primary" href="/research">看看我的项目 <ArrowUpRight size={18} /></a>
-        <a class="button-secondary" href="/resume">阅读个人简历</a>
+        <a class="button-primary" href="#selected-work">
+          <span class="lang-zh">浏览科研项目</span>
+          <span class="lang-en">Selected Research</span>
+          <ArrowRight size={16} />
+        </a>
+        <a class="button-secondary" href="/resume">
+          <FileText size={15} />
+          <span class="lang-zh">在线简历</span>
+          <span class="lang-en">Web CV</span>
+        </a>
+        <a class="button-secondary" href="/resume/Yoyo_CV.pdf" target="_blank" rel="noopener noreferrer">
+          <Download size={15} />
+          <span class="lang-zh">下载简历 PDF</span>
+          <span class="lang-en">CV (PDF)</span>
+        </a>
+        <button
+          class="button-secondary email-copy-btn"
+          type="button"
+          data-copy-email="2452985@tongji.edu.cn"
+          title="Copy email address"
+        >
+          <Mail size={15} />
+          <span>2452985@tongji.edu.cn</span>
+          <Copy class="icon-copy" size={13} />
+          <Check class="icon-copied" size={13} />
+        </button>
+        <a
+          class="icon-circle-btn"
+          href="https://github.com/yoyo2985"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub Profile"
+          title="GitHub: yoyo2985"
+        >
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+          </svg>
+        </a>
       </div>
     </div>
 
-    <aside class="signal-panel" aria-label="研究方向概览">
-      <div class="panel-head"><span>RESEARCH SIGNAL</span><span class="pulse">LIVE</span></div>
-      <div class="orbit" aria-hidden="true">
-        <div class="orbit-ring ring-one"></div><div class="orbit-ring ring-two"></div>
-        <span class="node n1">MRI</span><span class="node n2">AI</span><span class="node n3">ME</span>
-        <div class="orbit-core">Y</div>
+    <aside class="hero-aside" aria-label="Profile and Academic Snapshot">
+      <div class="portrait-card">
+        <div class="portrait-frame">
+          <img
+            src="/images/portrait.jpg"
+            alt="钟子悠 Ziyou Zhong 证件照"
+            width="420"
+            height="520"
+            loading="eager"
+          />
+        </div>
+        <div class="portrait-caption">
+          <div>
+            <strong>
+              <span class="lang-zh">钟子悠 · Yoyo</span>
+              <span class="lang-en">Ziyou (Yoyo) Zhong</span>
+            </strong>
+            <span>
+              <span class="lang-zh">同济大学 · 上海</span>
+              <span class="lang-en">Tongji University · Shanghai</span>
+            </span>
+          </div>
+          <span class="caption-badge">2024–2028</span>
+        </div>
       </div>
-      <dl class="signal-list">
-        <div><dt>01</dt><dd>Medical Imaging AI</dd><span>医学影像</span></div>
-        <div><dt>02</dt><dd>Deep Learning</dd><span>深度学习</span></div>
-        <div><dt>03</dt><dd>Intelligent Mechanics</dd><span>智能机械</span></div>
+
+      <dl class="snapshot-grid">
+        {metrics.map((m) => (
+          <div class="snapshot-item">
+            <dt>{m.value}</dt>
+            <dd>
+              <span class="lang-zh">{m.zhLabel}</span>
+              <span class="lang-en">{m.enLabel}</span>
+            </dd>
+          </div>
+        ))}
       </dl>
     </aside>
   </div>
-  <a class="scroll-cue" href="#selected-work"><span>SCROLL TO EXPLORE</span><ArrowDown size={16} /></a>
 </section>
 
 <style>
-  .hero{position:relative;min-height:100svh;padding:138px 0 76px;display:flex;align-items:center;overflow:hidden}.hero::before{content:"";position:absolute;width:52vw;aspect-ratio:1;right:-18vw;top:-10vw;border:1px solid rgba(201,255,95,.1);border-radius:50%;box-shadow:0 0 0 9vw rgba(117,230,208,.018),0 0 0 18vw rgba(201,255,95,.012);animation:breathe 8s ease-in-out infinite}.hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(340px,.65fr);gap:clamp(40px,7vw,100px);align-items:center}.hero-copy{position:relative;z-index:2}.availability{display:inline-flex;align-items:center;gap:9px;margin-bottom:42px;padding:8px 11px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font:500 11px/1 var(--mono)}.availability span{width:7px;height:7px;background:var(--acid);border-radius:50%;box-shadow:0 0 14px var(--acid);animation:pulse 2s ease-out infinite}.kicker{margin:0 0 18px;color:var(--cyan);font:600 11px/1.3 var(--mono);letter-spacing:.18em}.hero h1{margin:0;max-width:850px;font:780 clamp(54px,8vw,118px)/.88 var(--display);letter-spacing:-.075em}.hero h1>span:first-child{color:var(--ink)}.hero h1 .accent{position:relative;color:var(--acid);white-space:nowrap}.hero h1 .accent::after{content:"";position:absolute;left:1%;right:0;bottom:.02em;height:.06em;background:currentColor;transform:scaleX(.15);transform-origin:left;animation:draw 1.1s .5s var(--ease) forwards}.lead{max-width:680px;margin:32px 0 0;color:var(--muted);font-size:clamp(17px,2vw,21px);line-height:1.72}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}.signal-panel{position:relative;padding:20px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,rgba(16,30,26,.92),rgba(10,23,19,.72));box-shadow:0 30px 90px rgba(0,0,0,.25);overflow:hidden}.panel-head{display:flex;justify-content:space-between;font:600 10px/1 var(--mono);letter-spacing:.12em;color:var(--muted)}.panel-head .pulse{color:var(--acid)}.orbit{position:relative;display:grid;place-items:center;width:min(100%,330px);aspect-ratio:1;margin:18px auto}.orbit::before{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,rgba(117,230,208,.08),transparent 60%)}.orbit-ring{position:absolute;border:1px solid rgba(201,255,95,.2);border-radius:50%;animation:spin 16s linear infinite}.ring-one{inset:16%;border-style:dashed}.ring-two{inset:30%;animation-direction:reverse;animation-duration:10s}.orbit-core{position:relative;z-index:2;display:grid;place-items:center;width:74px;height:74px;border-radius:50%;background:var(--acid);color:var(--bg);font:800 31px/1 var(--display);box-shadow:0 0 35px rgba(201,255,95,.2)}.node{position:absolute;z-index:2;display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:var(--panel);color:var(--cyan);font:600 10px/1 var(--mono)}.n1{left:5%;top:48%}.n2{right:12%;top:16%}.n3{right:5%;bottom:15%}.signal-list{margin:0}.signal-list div{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:8px;padding:12px 0;border-top:1px solid var(--line)}.signal-list dt{color:var(--acid);font:600 10px var(--mono)}.signal-list dd{margin:0;font-size:13px}.signal-list span{color:var(--muted);font-size:12px}.scroll-cue{position:absolute;bottom:28px;left:clamp(24px,5vw,72px);display:flex;align-items:center;gap:9px;color:var(--muted);text-decoration:none;font:500 9px/1 var(--mono);letter-spacing:.14em}.scroll-cue:hover{color:var(--acid)}
-  @keyframes spin{to{transform:rotate(1turn)}}@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(201,255,95,0)}}@keyframes draw{to{transform:scaleX(1)}}@keyframes breathe{50%{transform:scale(1.05)}}
-  @media(max-width:960px){.hero{padding-top:115px;align-items:flex-start}.hero-grid{grid-template-columns:1fr}.signal-panel{max-width:540px}.scroll-cue{display:none}}
-  @media(max-width:560px){.hero{padding-bottom:56px}.availability{margin-bottom:28px}.hero h1{font-size:clamp(50px,17vw,76px)}.lead{font-size:16px}.signal-panel{padding:16px}.orbit{width:260px}.signal-list div{grid-template-columns:28px 1fr}.signal-list span{display:none}}
-  .hero h1{font-size:clamp(52px,6vw,88px);line-height:.98;letter-spacing:-.06em}.hero h1 .accent{display:inline-block}.hero h1 .accent::after{bottom:-.02em;height:.055em}
-  @media(max-width:560px){.hero h1{font-size:clamp(48px,14vw,68px);line-height:1.02}}
+  .hero {
+    position: relative;
+    padding: 120px 0 56px;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    inset: -120px auto auto 50%;
+    transform: translateX(-50%);
+    width: min(1100px, 100vw);
+    height: 520px;
+    pointer-events: none;
+    z-index: -1;
+    background:
+      radial-gradient(ellipse 55% 50% at 72% 35%, rgba(56, 189, 248, 0.14), transparent 70%),
+      radial-gradient(ellipse 45% 45% at 25% 30%, rgba(79, 70, 229, 0.1), transparent 70%);
+    filter: blur(24px);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.48fr) minmax(250px, 0.64fr);
+    gap: clamp(28px, 4.5vw, 56px);
+    align-items: center;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    backdrop-filter: blur(12px);
+    color: var(--ink-2);
+    font-size: 12.5px;
+    font-weight: 500;
+    box-shadow: var(--shadow-xs);
+  }
+
+  .pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--emerald);
+    box-shadow: 0 0 0 4px var(--emerald-soft);
+    flex-shrink: 0;
+  }
+
+  .hero-title {
+    margin: 20px 0 0;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(36px, 4.6vw, 54px);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+  }
+
+  .name-sub {
+    font-weight: 600;
+    font-size: 0.54em;
+    color: var(--muted);
+    letter-spacing: -0.01em;
+    margin-left: 8px;
+    vertical-align: baseline;
+  }
+
+  .hero-role {
+    margin: 12px 0 0;
+    font-size: clamp(16px, 1.7vw, 18.5px);
+    font-weight: 600;
+    background: var(--gradient-brand);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    line-height: 1.45;
+  }
+
+  .hero-bio {
+    margin: 16px 0 0;
+    max-width: 650px;
+    color: var(--ink-2);
+    font-size: 15.2px;
+    line-height: 1.78;
+  }
+
+  .hero-bio strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .interest-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .interest-pill {
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--bg-subtle);
+    color: var(--ink-2);
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+    margin-top: 24px;
+  }
+
+  .email-copy-btn .icon-copied {
+    display: none;
+    color: var(--emerald);
+  }
+
+  .email-copy-btn.is-copied {
+    border-color: var(--emerald);
+    color: var(--emerald);
+  }
+
+  .email-copy-btn.is-copied .icon-copy {
+    display: none;
+  }
+
+  .email-copy-btn.is-copied .icon-copied {
+    display: inline-flex;
+  }
+
+  .icon-circle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+    text-decoration: none;
+    transition: 0.2s var(--ease);
+  }
+
+  .icon-circle-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* Compact Academic Portrait & Snapshot Card */
+  .hero-aside {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .portrait-card {
+    width: min(100%, 242px);
+    padding: 10px;
+    border-radius: 22px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    backdrop-filter: blur(16px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .portrait-frame {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #f8fafc 0%, #eef2f6 100%);
+    aspect-ratio: 4 / 4.45;
+    border: 1px solid var(--line);
+  }
+
+  .portrait-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 12%;
+    display: block;
+  }
+
+  .portrait-caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 4px 2px;
+  }
+
+  .portrait-caption strong {
+    display: block;
+    font-family: var(--display);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .portrait-caption span {
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  .caption-badge {
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent) !important;
+    font-family: var(--mono);
+    font-size: 10.5px !important;
+    font-weight: 600;
+  }
+
+  .snapshot-grid {
+    width: 100%;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+  }
+
+  .snapshot-item {
+    padding: 11px 13px;
+    border-radius: 15px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .snapshot-item dt {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+
+  .snapshot-item dd {
+    margin: 2px 0 0;
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+
+  @media (max-width: 920px) {
+    .hero {
+      padding: 102px 0 44px;
+    }
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+    .hero-aside {
+      align-items: flex-start;
+      max-width: 360px;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .name-sub {
+      display: block;
+      margin-left: 0;
+      margin-top: 4px;
+      font-size: 0.48em;
+    }
+    .hero-actions {
+      gap: 8px;
+    }
+    .email-copy-btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
 </style>

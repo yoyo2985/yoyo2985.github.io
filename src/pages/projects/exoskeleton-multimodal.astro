@@ -1,0 +1,412 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import { ArrowLeft, Cpu } from "@lucide/astro";
+
+const pipeline = [
+  {
+    step: "01 / VISION",
+    zhTitle: "地形感知与因果时序平均",
+    enTitle: "Terrain Perception & Causal Averaging",
+    zhDesc: "并行评测 Qwen3-VL 4-bit 结构化输出与冻结 DINOv2-large（CLS + patch 均值拼接）三分类头（平地 / 下楼 / 上楼），对当前及最多两张历史帧进行因果分数平均，按来源与时间间隔管理历史缓存。",
+    enDesc: "Evaluated 4-bit Qwen3-VL structured JSON output alongside a frozen DINOv2-large (CLS + patch mean) 3-class head (Level / Downstairs / Upstairs) with causal averaging over up to 2 history frames.",
+  },
+  {
+    step: "02 / SPEECH",
+    zhTitle: "语音意图与非指令拒识",
+    enTitle: "Voice Intent & Non-Command Rejection",
+    zhDesc: "部署 Qwen3-ASR 语音识别模型，建立受控动作白名单与非指令拒识规则，过滤日常对话与环境噪声引发的误触发。",
+    enDesc: "Deployed Qwen3-ASR with a strict action whitelist and non-command rejection rules to prevent false triggers from casual speech.",
+  },
+  {
+    step: "03 / FUSION",
+    zhTitle: "有状态融合与冲突处理",
+    enTitle: "Stateful Fusion & Conflict Resolution",
+    zhDesc: "在融合层实现连续帧确认、视觉地形与语音意图冲突处理、待定请求超时过期管理与“停止优先”安全策略。",
+    enDesc: "Implemented multi-frame confirmation, vision-speech conflict handling, pending request expiration, and stop-priority safety rules.",
+  },
+  {
+    step: "04 / DEPLOY",
+    zhTitle: "量化导出与端侧性能评测",
+    enTitle: "Quantization & Edge Latency Profiling",
+    zhDesc: "完成模型量化、FP16 TorchScript 导出与本地笔记本 GPU 热运行推理延迟/显存测量，接入模拟控制接口。",
+    enDesc: "Completed quantization, FP16 TorchScript export, thermal-steady latency/VRAM profiling on laptop GPUs, and simulated control integration.",
+  },
+];
+
+const results = [
+  {
+    zhItem: "地形三分类：786 张、六个来源/场景组留出开发 OOF",
+    enItem: "3-Class Terrain: 786 frames, 6-source/scene leave-out OOF",
+    result: "730 / 786 (92.88%)",
+  },
+  {
+    zhItem: "地形三分类：原 110 张室外开发复评",
+    enItem: "3-Class Terrain: 110 outdoor frames re-evaluation",
+    result: "100 / 110 (90.91%)",
+  },
+  {
+    zhItem: "语音指令识别：3 人、两类环境、六类指令",
+    enItem: "Voice Commands: 3 speakers, 2 environments, 6 commands",
+    result: "105 / 108 (97.22%)",
+  },
+  {
+    zhItem: "非指令语音拒识：60 条日常语音误触发数",
+    enItem: "Non-Command Rejection: false triggers across 60 utterances",
+    result: "0 / 60",
+  },
+  {
+    zhItem: "Qwen3-VL 结构化输出：30 张图像 JSON 格式校验通过率",
+    enItem: "Qwen3-VL Structured Output: JSON schema pass rate",
+    result: "30 / 30",
+  },
+];
+---
+
+<MainLayout title="外骨骼多模态感知与决策 · 钟子悠" description="面向下肢外骨骼的多模态环境感知与助力决策研究：DINOv2、Qwen3-VL/ASR 与有状态融合。">
+  <article class="case-shell section-shell">
+    <a class="back-pill" href="/research">
+      <ArrowLeft size={15} />
+      <span class="lang-zh">返回项目档案</span>
+      <span class="lang-en">Back to Research Archive</span>
+    </a>
+
+    <header class="case-hero">
+      <div class="hero-badge">
+        <Cpu size={16} />
+        <span>EMBODIED AI / MULTIMODAL FUSION · 2026.09–NOW</span>
+      </div>
+      <h1>
+        <span class="lang-zh">面向下肢外骨骼的多模态环境感知与助力决策</span>
+        <span class="lang-en">Multimodal Terrain Perception &amp; Intent Fusion for Lower-Limb Exoskeletons</span>
+      </h1>
+      <p class="case-lead">
+        <span class="lang-zh">
+          项目负责人 · 下肢外骨骼的模式切换需要同时理解物理地形与佩戴者意图。例如，视野中出现楼梯并不直接等于准备上楼；语音请求也需要结合近期连续观测与当前系统状态加以校验。
+        </span>
+        <span class="lang-en">
+          Project Lead · Assistive mode switching for lower-limb exoskeletons requires aligning visual terrain cues with wearer intent. Seeing stairs does not immediately imply stair ascent; voice requests must be validated against causal visual history and safety state.
+        </span>
+      </p>
+
+      <dl class="hero-kpis">
+        <div>
+          <dt>OOF Accuracy</dt>
+          <dd>92.88% <small>(730/786)</small></dd>
+        </div>
+        <div>
+          <dt>ASR Accuracy</dt>
+          <dd>97.22% <small>(0/60 false)</small></dd>
+        </div>
+        <div>
+          <dt>Qwen3-VL 4-bit</dt>
+          <dd>1.65s <small>(3.37 GiB VRAM)</small></dd>
+        </div>
+        <div>
+          <dt>Qwen3-ASR</dt>
+          <dd>0.335s <small>(P95 0.533s)</small></dd>
+        </div>
+      </dl>
+    </header>
+
+    <section class="case-card">
+      <h2>
+        <span class="lang-zh">系统架构与四层管线</span>
+        <span class="lang-en">System Architecture &amp; Pipeline</span>
+      </h2>
+      <div class="pipe-grid">
+        {pipeline.map((p) => (
+          <div class="pipe-item">
+            <span class="step-tag">{p.step}</span>
+            <h3>
+              <span class="lang-zh">{p.zhTitle}</span>
+              <span class="lang-en">{p.enTitle}</span>
+            </h3>
+            <p>
+              <span class="lang-zh">{p.zhDesc}</span>
+              <span class="lang-en">{p.enDesc}</span>
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="case-card">
+      <h2>
+        <span class="lang-zh">实验评测与部署测量</span>
+        <span class="lang-en">Experimental Results &amp; Latency Profiling</span>
+      </h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>
+                <span class="lang-zh">评估项目与条件</span>
+                <span class="lang-en">Evaluation Benchmark &amp; Condition</span>
+              </th>
+              <th>
+                <span class="lang-zh">实验结果</span>
+                <span class="lang-en">Result</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {results.map((r) => (
+              <tr>
+                <td>
+                  <span class="lang-zh">{r.zhItem}</span>
+                  <span class="lang-en">{r.enItem}</span>
+                </td>
+                <td class="mono-val">{r.result}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="perf-notes">
+        <p>
+          <span class="lang-zh">
+            <strong>端侧推理性能：</strong>Qwen3-VL 在 RTX 5060 Laptop 8GB 上热运行中位时延 1.65 秒（P95 为 2.54 秒），峰值已分配显存 3.37 GiB；Qwen3-ASR 在 RTX 4060 Laptop 8GB 上热运行中位时延 0.335 秒（P95 为 0.533 秒）；视觉分类模块常驻视频回放处理耗时中位数约 26.4 ms，并同步开展单目深度估计对比实验。
+          </span>
+          <span class="lang-en">
+            <strong>Edge Latency Profiling:</strong> 4-bit Qwen3-VL achieves 1.65s median latency (2.54s P95, 3.37 GiB peak VRAM) on RTX 5060 Laptop 8GB; Qwen3-ASR achieves 0.335s median latency (0.533s P95) on RTX 4060 Laptop 8GB; the lightweight visual classifier sustains ~26.4 ms median frame processing alongside monocular depth evaluation.
+          </span>
+        </p>
+      </div>
+    </section>
+
+    <section class="case-card boundary-card">
+      <h2>
+        <span class="lang-zh">研究反思与实验边界</span>
+        <span class="lang-en">Findings &amp; Validation Scope</span>
+      </h2>
+      <p>
+        <span class="lang-zh">
+          上述结果对应 PC 端感知、语音与软件融合流程评估，目前正推进实机实验，尚不作为真实外骨骼闭环助力效果的最终验证。这项研究让我深刻关注到：<strong>JSON 格式通过率不等同于语义或决策准确率</strong>，如何在响应时延约束下利用连续因果观测验证候选动作建议，是我后续具身策略与适应研究的核心出发点。
+        </span>
+        <span class="lang-en">
+          Current benchmarks evaluate PC-side perception, speech recognition, and stateful software fusion while real-hardware closed-loop trials are underway. A key takeaway is that <strong>JSON schema compliance does not guarantee physical or semantic safety</strong>—motivating my ongoing focus on causal temporal verification under strict latency budgets.
+        </span>
+      </p>
+    </section>
+  </article>
+</MainLayout>
+
+<style>
+  .case-shell {
+    padding-top: 108px;
+    padding-bottom: 64px;
+    max-width: 960px;
+  }
+
+  .back-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: 0.2s var(--ease);
+  }
+
+  .back-pill:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .case-hero {
+    margin-top: 20px;
+    padding: 32px;
+    border-radius: 24px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  .case-hero h1 {
+    margin: 16px 0 14px;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(26px, 3.6vw, 38px);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .case-lead {
+    margin: 0;
+    font-size: 15.5px;
+    color: var(--ink-2);
+    line-height: 1.75;
+  }
+
+  .hero-kpis {
+    margin: 24px 0 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .hero-kpis div {
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--line);
+  }
+
+  .hero-kpis dt {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .hero-kpis dd {
+    margin: 4px 0 0;
+    font-family: var(--display);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .hero-kpis small {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .case-card {
+    margin-top: 18px;
+    padding: 28px 32px;
+    border-radius: 22px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .case-card h2 {
+    margin: 0 0 18px;
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .pipe-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .pipe-item {
+    padding: 18px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: var(--bg-subtle);
+  }
+
+  .step-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .pipe-item h3 {
+    margin: 8px 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .pipe-item p {
+    margin: 0;
+    font-size: 13.8px;
+    color: var(--ink-2);
+    line-height: 1.65;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  th,
+  td {
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+  }
+
+  th {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  td {
+    color: var(--ink-2);
+  }
+
+  .mono-val {
+    font-family: var(--mono);
+    font-weight: 600;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .perf-notes {
+    margin-top: 18px;
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--line);
+  }
+
+  .perf-notes p,
+  .boundary-card p {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--ink-2);
+    line-height: 1.75;
+  }
+
+  @media (max-width: 760px) {
+    .case-shell {
+      padding-top: 90px;
+    }
+    .case-hero,
+    .case-card {
+      padding: 20px;
+    }
+    .hero-kpis,
+    .pipe-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

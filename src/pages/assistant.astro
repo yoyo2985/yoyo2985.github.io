@@ -1,17 +1,66 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
-import { ArrowUpRight, Bot, Sparkles } from "@lucide/astro";
+import { ArrowRight, Bot, Sparkles } from "@lucide/astro";
 ---
-<MainLayout title="AI 导览 · Yoyo" description="通过预设问题快速了解 Yoyo 的研究方向、代表项目和技能。">
-  <section class="guide section-shell">
-    <header><div><span class="eyebrow">PORTFOLIO GUIDE / BETA</span><h1>不知道先看哪里？<br />可以从这里开始。</h1></div><p>选一个你关心的问题，我会给你一段简短介绍，再带你去对应的页面。</p></header>
+
+<MainLayout title="研究导览 · 钟子悠" description="快速了解钟子悠的研究方向、代表工作、核心技能与学术背景。">
+  <section class="guide-section section-shell">
+    <header class="guide-header">
+      <span class="eyebrow">INTERACTIVE RESEARCH GUIDE</span>
+      <h1>
+        <span class="lang-zh">快速了解我的研究与工程背景</span>
+        <span class="lang-en">Quick Guide to My Research &amp; Background</span>
+      </h1>
+      <p>
+        <span class="lang-zh">点击下方任意问题，快速获取对应领域的代表项目、量化指标与详情页入口。</span>
+        <span class="lang-en">Select a topic below for a concise summary of my key projects, metrics, and direct links.</span>
+      </p>
+    </header>
+
     <div class="guide-shell" data-guide>
-      <aside><div class="bot-mark"><Bot size={34} strokeWidth={1.45} /></div><span>YOYO / RESEARCH GUIDE</span><p>当前知识范围：研究项目、技能、教育经历与未来方向。</p><div class="guide-status"><i></i> READY TO EXPLORE</div></aside>
-      <div class="conversation">
-        <div class="message assistant-message"><div class="avatar"><Sparkles size={18} /></div><div><small>GUIDE</small><p>你好，我可以带你快速浏览 Yoyo 的研究与工程实践。你想先从哪里开始？</p></div></div>
-        <div class="answer" data-answer aria-live="polite"><p>选择下方任意问题，答案会显示在这里。</p></div>
-        <div class="questions">
-          <button data-question="focus">她目前最关注什么？</button><button data-question="best">最有代表性的项目？</button><button data-question="skills">她擅长哪些技能？</button><button data-question="path">她的研究路径是什么？</button>
+      <aside class="guide-sidebar">
+        <div class="bot-badge"><Bot size={26} /></div>
+        <span class="mono-tag">ZIYOU ZHONG / GUIDE</span>
+        <p>
+          <span class="lang-zh">涵盖多模态外骨骼、肺癌脑膜转移 MRI、航空发动机 RUL 与 FPGA 闭环验证。</span>
+          <span class="lang-en">Covers exoskeleton perception, brain MRI AI, aero-engine RUL, and FPGA verification.</span>
+        </p>
+        <div class="status-line"><i></i> READY</div>
+      </aside>
+
+      <div class="guide-main">
+        <div class="greeting">
+          <span class="spark"><Sparkles size={16} /></span>
+          <p>
+            <span class="lang-zh">您好！您想先了解钟子悠哪方面的研究经历或学术表现？</span>
+            <span class="lang-en">Hello! Which aspect of Ziyou Zhong's research or background would you like to inspect first?</span>
+          </p>
+        </div>
+
+        <div class="answer-box" data-answer aria-live="polite">
+          <p class="placeholder">
+            <span class="lang-zh">请在下方选择一个问题，摘要与对应链接将显示在这里。</span>
+            <span class="lang-en">Choose a question below to view a tailored summary and direct link.</span>
+          </p>
+        </div>
+
+        <div class="question-grid">
+          <button type="button" data-question="focus">
+            <span class="lang-zh">目前最核心的研究方向是什么？</span>
+            <span class="lang-en">What is her primary research focus?</span>
+          </button>
+          <button type="button" data-question="exoskeleton">
+            <span class="lang-zh">下肢外骨骼多模态感知做了什么？</span>
+            <span class="lang-en">What did she build for the exoskeleton project?</span>
+          </button>
+          <button type="button" data-question="mri">
+            <span class="lang-zh">医学影像 MRI 研究有哪些量化结果？</span>
+            <span class="lang-en">What are her brain MRI &amp; LeptoAI results?</span>
+          </button>
+          <button type="button" data-question="academics">
+            <span class="lang-zh">学业成绩、排名与核心荣誉情况？</span>
+            <span class="lang-en">What is her GPA, rank, and honors record?</span>
+          </button>
         </div>
       </div>
     </div>
@@ -20,33 +69,242 @@ import { ArrowUpRight, Bot, Sparkles } from "@lucide/astro";
 
 <script is:inline>
   const answers = {
-    focus: { zh: '我现在最关注医学影像 AI、多模态深度学习与具身智能，希望把算法放到真实的医学和工程场景里检验。', en: 'I am currently most interested in medical imaging AI, multimodal deep learning, and embodied intelligence, especially testing methods in real medical and engineering settings.', href: '/about', zhLabel: '了解我的学习路径', enLabel: 'See my learning path' },
-    best: { zh: '肺癌脑膜转移预测系统最能代表我的跨学科实践，内容包括 MRI 数据处理、模型设计、多模态融合和结果解释。', en: 'The leptomeningeal metastasis prediction project best represents my cross-disciplinary work, from MRI processing and model design to multimodal fusion and interpretation.', href: '/projects/lung-cancer-lm-prediction', zhLabel: '打开代表项目', enLabel: 'Open the featured project' },
-    skills: { zh: '我主要使用 Python、PyTorch、深度学习、医学影像和 Transformer，也有 SolidWorks、机械设计与数学建模经验。', en: 'My main tools include Python, PyTorch, deep learning, medical imaging, and Transformers. I also have experience with SolidWorks, mechanical design, and mathematical modeling.', href: '/resume', zhLabel: '查看完整简历', enLabel: 'Read the full CV' },
-    path: { zh: '我从机械与数学基础出发，通过时序预测和制造质量项目接触 AI，之后逐步把兴趣转向医学影像与机器人系统。', en: 'I started with mechanics and mathematics, moved into AI through time-series prediction and manufacturing projects, and gradually focused on medical imaging and robotics.', href: '/research', zhLabel: '浏览全部项目', enLabel: 'Browse all projects' }
+    focus: {
+      zh: '我目前主要关注“多模态观测、动作验证与机器人适应”。核心问题是如何利用连续时序观测、任务意图与物理约束来验证候选动作是否安全一致，涉及外骨骼多模态融合、FPGA 定点闭环以及医学影像表征适配。',
+      en: 'Her primary focus is multimodal observation, action validation, and robot adaptation—connecting continuous temporal observations, task intent, and physical constraints across exoskeletons, FPGA closed-loop control, and MRI representation adaptation.',
+      href: '/about',
+      zhLabel: '查看个人简介与方法主线',
+      enLabel: 'Read full research philosophy'
+    },
+    exoskeleton: {
+      zh: '在下肢外骨骼项目中，我搭建了“视觉地形感知—语音意图—有状态融合—模拟控制接口”流程：使用冻结 DINOv2-large 与时序因果平均实现 92.88%（730/786）留出地形识别，结合 Qwen3-VL 4-bit（1.65s 中位时延）与 Qwen3-ASR（97.22% 指令准确、0/60 非指令误触发）。',
+      en: 'She built a vision-speech-fusion pipeline for lower-limb exoskeleton mode switching: frozen DINOv2-large with causal temporal averaging achieved 92.88% (730/786) 6-group OOF terrain accuracy, paired with 4-bit Qwen3-VL (1.65s median) and Qwen3-ASR (97.22% accuracy, 0/60 false triggers).',
+      href: '/projects/exoskeleton-multimodal',
+      zhLabel: '查看外骨骼项目详情',
+      enLabel: 'Open exoskeleton case study'
+    },
+    mri: {
+      zh: '在国家级大创“肺癌脑膜转移 MRI 研究”中，围绕 800 份影像完成五折分组交叉验证（宏 AUC 0.7385）与 371 例阴性压力测试；近期基于 BrainSegFounder 开展脑 MRI 遮挡重建适配，验证集 MSE 从第 1 轮 0.410164 降至第 10 轮 0.133108，并接入二类 Swin UNETR。',
+      en: 'In the National Innovation MRI project, she ran 5-fold grouped CV on 800 MRI records (macro AUC 0.7385) + 371 negative stress tests, and adapted BrainSegFounder masked reconstruction (val MSE 0.410164 → 0.133108) into 2-class Swin UNETR.',
+      href: '/projects/lung-cancer-lm-prediction',
+      zhLabel: '查看 MRI 项目详情',
+      enLabel: 'Open MRI case study'
+    },
+    academics: {
+      zh: '同济大学智能制造工程 2024 级本科生，综合 GPA 4.92/5.00，专业排名 1/51；连续两学年获国家奖学金；第一作者论文入选国豪论坛口头汇报；获全国大学生数学竞赛与统计建模竞赛上海市一等奖、国际工程力学奥林匹克个人二等奖。',
+      en: 'Tongji University Intelligent Manufacturing (Class of 2028), GPA 4.92/5.00, Rank 1/51; 2× National Scholarship; first-author Guohao Forum oral presentation; 1st Prizes in CMC Shanghai & Statistical Modeling Shanghai.',
+      href: '/resume',
+      zhLabel: '阅读完整学术简历',
+      enLabel: 'Open Curriculum Vitae'
+    }
   };
+
   const setupGuide = () => {
     const root = document.querySelector('[data-guide]');
     const output = root?.querySelector('[data-answer]');
     if (!root || !output || root.dataset.initialized === 'true') return;
     root.dataset.initialized = 'true';
-    root.querySelectorAll('[data-question]').forEach((button) => button.addEventListener('click', () => {
-      const item = answers[button.dataset.question];
-      const english = document.documentElement.dataset.language === 'en';
-      root.querySelectorAll('[data-question]').forEach((node) => node.classList.toggle('active', node === button));
-      output.classList.remove('show');
-      requestAnimationFrame(() => {
-        output.innerHTML = `<p>${english ? item.en : item.zh}</p><a href="${item.href}">${english ? item.enLabel : item.zhLabel} <span>↗</span></a>`;
-        output.classList.add('show');
-        document.dispatchEvent(new CustomEvent('site:content-change'));
+    root.querySelectorAll('[data-question]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const item = answers[button.dataset.question];
+        const en = document.documentElement.dataset.language === 'en';
+        root.querySelectorAll('[data-question]').forEach((node) => node.classList.toggle('active', node === button));
+        output.innerHTML = `<p>${en ? item.en : item.zh}</p><a href="${item.href}">${en ? item.enLabel : item.zhLabel} →</a>`;
+        output.classList.add('has-answer');
       });
-    }));
+    });
   };
   setupGuide();
   document.addEventListener('astro:page-load', setupGuide);
 </script>
 
 <style>
-  .guide{padding-top:165px;padding-bottom:120px}.guide>header{display:grid;grid-template-columns:1fr .48fr;gap:55px;align-items:end;margin-bottom:60px}.guide h1{margin:17px 0 0;font:760 clamp(52px,8vw,104px)/.9 var(--display);letter-spacing:-.07em}.guide>header>p{margin:0 0 8px;color:var(--muted);font-size:17px}.guide-shell{display:grid;grid-template-columns:290px 1fr;min-height:520px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:rgba(16,30,26,.62)}.guide-shell>aside{padding:28px;display:flex;flex-direction:column;border-right:1px solid var(--line)}.bot-mark{display:grid;place-items:center;width:65px;height:65px;margin-bottom:25px;border-radius:18px;background:var(--acid);color:var(--bg)}.guide-shell>aside>span{font:600 10px var(--mono);letter-spacing:.12em}.guide-shell>aside>p{color:var(--muted);font-size:13px}.guide-status{margin-top:auto;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font:500 9px var(--mono);letter-spacing:.1em}.guide-status i{display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:var(--acid);box-shadow:0 0 12px var(--acid)}.conversation{padding:clamp(25px,5vw,60px)}.message{display:flex;gap:13px;align-items:flex-start}.avatar{display:grid;place-items:center;flex:0 0 40px;height:40px;border:1px solid var(--line);border-radius:11px;color:var(--acid)}.message small{font:600 9px var(--mono);color:var(--cyan);letter-spacing:.12em}.message p{max-width:620px;margin:7px 0 0;font-size:18px}.answer{min-height:165px;margin:28px 0;padding:24px;border:1px solid var(--line);border-radius:14px;background:rgba(7,17,15,.6);color:var(--muted);transition:.25s var(--ease)}.answer.show{border-color:rgba(201,255,95,.35);color:var(--ink);animation:answerIn .35s var(--ease)}.answer p{margin:0;max-width:700px}.answer a{display:inline-flex;gap:8px;margin-top:18px;color:var(--acid);text-decoration:none;font-weight:650}.questions{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.questions button{padding:15px;text-align:left;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--muted);cursor:pointer;transition:.2s var(--ease)}.questions button:hover,.questions button.active{border-color:var(--acid);color:var(--acid);background:rgba(201,255,95,.04)}@keyframes answerIn{from{opacity:.25;transform:translateY(7px)}}
-  @media(max-width:780px){.guide{padding-top:120px}.guide>header{grid-template-columns:1fr}.guide-shell{grid-template-columns:1fr}.guide-shell>aside{border-right:0;border-bottom:1px solid var(--line)}.guide-status{margin-top:25px}.questions{grid-template-columns:1fr}}@media(max-width:480px){.conversation{padding:20px}.message p{font-size:16px}.answer{min-height:190px}}
+  .guide-section {
+    padding-top: 116px;
+    padding-bottom: 64px;
+    max-width: 980px;
+  }
+
+  .guide-header h1 {
+    margin: 12px 0 0;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(28px, 4vw, 40px);
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .guide-header p {
+    margin: 12px 0 28px;
+    color: var(--ink-2);
+    font-size: 15.5px;
+    max-width: 640px;
+  }
+
+  .guide-shell {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    border-radius: 24px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    backdrop-filter: blur(14px);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+  }
+
+  .guide-sidebar {
+    padding: 28px;
+    border-right: 1px solid var(--line);
+    background: var(--bg-subtle);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .bot-badge {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    margin-bottom: 18px;
+  }
+
+  .mono-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: 0.06em;
+  }
+
+  .guide-sidebar p {
+    margin: 10px 0 0;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .status-line {
+    margin-top: auto;
+    padding-top: 20px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--emerald);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .status-line i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--emerald);
+  }
+
+  .guide-main {
+    padding: 32px;
+  }
+
+  .greeting {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .spark {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .greeting p {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .answer-box {
+    margin: 22px 0;
+    padding: 20px 22px;
+    min-height: 120px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: var(--bg-subtle);
+    color: var(--muted);
+    font-size: 14.5px;
+    line-height: 1.75;
+  }
+
+  .answer-box.has-answer {
+    border-color: var(--accent-border);
+    background: var(--surface-solid);
+    color: var(--ink-2);
+  }
+
+  .answer-box p {
+    margin: 0;
+  }
+
+  .answer-box a {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .answer-box a:hover {
+    text-decoration: underline;
+  }
+
+  .question-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .question-grid button {
+    padding: 13px 15px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--surface-solid);
+    color: var(--ink-2);
+    font-size: 13.5px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s var(--ease);
+  }
+
+  .question-grid button:hover,
+  .question-grid button.active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  @media (max-width: 780px) {
+    .guide-section {
+      padding-top: 94px;
+    }
+    .guide-shell {
+      grid-template-columns: 1fr;
+    }
+    .guide-sidebar {
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .question-grid {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>

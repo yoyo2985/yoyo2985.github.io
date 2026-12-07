@@ -2,43 +2,502 @@
 import MainLayout from "../layouts/MainLayout.astro";
 import Hero from "../components/Hero.astro";
 import Universe from "../components/Universe.astro";
-import { ArrowUpRight } from "@lucide/astro";
+import { ArrowRight, Award, Compass, GraduationCap, Layers } from "@lucide/astro";
+
+const news = [
+  {
+    date: "2026.09",
+    zh: "担任下肢外骨骼多模态环境感知与助力决策项目负责人，完成 DINOv2 时序融合（92.88% OOF）与 Qwen3-VL/ASR 本地部署评测。",
+    en: "Leading multimodal terrain & voice-intent fusion research for lower-limb exoskeletons (92.88% OOF accuracy, 0/60 false triggers).",
+  },
+  {
+    date: "2026",
+    zh: "连续第二学年获国家奖学金（2025–2026）；主导项目获中国国际大学生创新大赛校金奖、iCAN 上海市二等奖及上海机械创新大赛二等奖。",
+    en: "Awarded 2nd consecutive National Scholarship; won Campus Gold at China Int'l College Innovation Competition, iCAN Shanghai 2nd Prize, and Shanghai Mechanical Design 2nd Prize.",
+  },
+  {
+    date: "2025.11",
+    zh: "以第一作者完成《基于 LSTM 的航空发动机剩余寿命预测》，入选同济大学“国豪论坛”并作口头汇报。",
+    en: "First-author paper on Bi-LSTM + Attention aero-engine RUL prediction accepted for Oral Presentation at Tongji University Guohao Forum.",
+  },
+  {
+    date: "2025",
+    zh: "获中国大学生数学竞赛（非数学 A 类）上海市一等奖、统计建模竞赛上海市一等奖、国际工程力学奥林匹克个人二等奖。",
+    en: "Won 1st Prize in CMC Shanghai, 1st Prize in Shanghai Statistical Modeling Competition, and Individual 2nd Prize in Int'l Engineering Mechanics Olympiad.",
+  },
+];
+
+const pillars = [
+  {
+    index: "01",
+    Icon: Compass,
+    zhTitle: "问题拆解与受控对照",
+    enTitle: "Problem-First & Controlled Ablation",
+    zhDesc: "从真实系统约束出发构建可运行基线，固定数据划分与随机种子，通过对照实验厘清各模块与输入窗口的实际贡献。",
+    enDesc: "Start from physical or clinical constraints, build runnable baselines, and isolate each module's contribution through fixed-split controlled ablations.",
+  },
+  {
+    index: "02",
+    Icon: Layers,
+    zhTitle: "跨层验证与可复现性",
+    enTitle: "Cross-Layer Verification",
+    zhDesc: "从 FPGA 定点 RTL 与 Python 镜像逐位零误差对齐，到 371 例阴性影像压力测试与端侧推理时延评测，坚持可追溯的量化评估。",
+    enDesc: "Verify systems end-to-end—from bit-exact Verilog fixed-point alignment to 371-case negative MRI stress tests and edge-GPU latency profiling.",
+  },
+  {
+    index: "03",
+    Icon: Award,
+    zhTitle: "感知–决策–执行闭环",
+    enTitle: "Closed-Loop Embodied Integration",
+    zhDesc: "将连续时序证据、意图校验与执行反馈连接起来，探索如何在复杂不确定环境中安全地完成模式建议、拒识与策略调整。",
+    enDesc: "Connect temporal observations, intent validation, and physical execution feedback so embodied systems can reject false triggers and adapt safely.",
+  },
+];
+
+const honors = [
+  {
+    year: "2024–2026",
+    zh: "本科生国家奖学金（连续两学年）",
+    en: "National Scholarship (2 Consecutive Years)",
+    orgZh: "中华人民共和国教育部",
+    orgEn: "Ministry of Education of China",
+  },
+  {
+    year: "2025",
+    zh: "第五届国际奥林匹克互联网学科竞赛“理论力学”个人二等奖 · 团体三等奖",
+    en: "5th Int'l Online Olympiad in Theoretical Mechanics (2nd Indiv. / 3rd Team)",
+    orgZh: "国际学科竞赛",
+    orgEn: "International Olympiad",
+  },
+  {
+    year: "2025",
+    zh: "中国大学生数学竞赛（非数学 A 类）上海市一等奖",
+    en: "Chinese Mathematics Competition (CMC) · Shanghai 1st Prize",
+    orgZh: "中国数学会",
+    orgEn: "Chinese Mathematical Society",
+  },
+  {
+    year: "2025",
+    zh: "全国大学生统计建模竞赛上海市一等奖",
+    en: "Chinese College Statistical Modeling Competition · Shanghai 1st Prize",
+    orgZh: "省级一等奖",
+    orgEn: "Provincial First Prize",
+  },
+  {
+    year: "2026",
+    zh: "中国国际大学生创新大赛校内选拔赛金奖 · iCAN 上海市二等奖",
+    en: "China Int'l College Innovation Competition Gold (Campus) · iCAN Shanghai 2nd",
+    orgZh: "项目负责人（国家级立项）",
+    orgEn: "Project Lead (National Program)",
+  },
+  {
+    year: "2026",
+    zh: "第十五届上海市大学生机械工程创新大赛二等奖",
+    en: "15th Shanghai Mechanical Engineering Innovation Design Competition · 2nd Prize",
+    orgZh: "机械结构与视觉质检",
+    orgEn: "Mechanical & Vision Integration",
+  },
+];
 ---
-<MainLayout title="Yoyo · AI × Engineering" description="Yoyo 的个人研究与工程作品集：医学影像 AI、深度学习与智能制造。">
+
+<MainLayout>
   <Hero />
+
+  <!-- News & Updates -->
+  <section class="news-section section-shell" data-reveal>
+    <div class="news-card">
+      <div class="news-head">
+        <span class="eyebrow">RECENT UPDATES</span>
+        <h2>
+          <span class="lang-zh">近期动态</span>
+          <span class="lang-en">News &amp; Milestones</span>
+        </h2>
+      </div>
+      <ul class="news-list">
+        {news.map((item) => (
+          <li>
+            <time>{item.date}</time>
+            <p>
+              <span class="lang-zh">{item.zh}</span>
+              <span class="lang-en">{item.en}</span>
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
   <Universe />
 
-  <section class="smed-feature section-shell" data-reveal>
-    <div><span class="eyebrow">OPEN-SOURCE TOOL / SMART MANUFACTURING</span><h2>把换型改善，<br />连接到生产计划。</h2><p>我主要负责机床 SMED，将准备作业、首件放行与人员资源整理为可执行的改善安排，并用交互仿真比较在制释放和准备支持方式。</p><small>公开演示使用完全合成数据，保留方法与功能；现场效果仍需测时与质量验证。</small></div>
-    <div class="smed-links"><a href="/smed/index.html" data-astro-reload>打开 SMED 工作台 <ArrowUpRight size={18} /></a><a href="/projects/smed-workbench">查看项目过程 <ArrowUpRight size={18} /></a><a href="https://github.com/yoyo2985/smed-workbench" target="_blank" rel="noopener noreferrer">GitHub 开源仓库 <ArrowUpRight size={18} /></a></div>
+  <!-- Research Philosophy -->
+  <section class="pillars-section section-shell" data-reveal>
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">RESEARCH APPROACH</span>
+        <h2>
+          <span class="lang-zh">贯穿科研实践的方法主线</span>
+          <span class="lang-en">Research Methodology</span>
+        </h2>
+      </div>
+      <p>
+        <span class="lang-zh">从单帧识别走向时序证据、输出验证与执行反馈，确保算法与物理/临床系统一致。</span>
+        <span class="lang-en">Moving from single-frame inference toward temporal evidence, output verification, and physical feedback.</span>
+      </p>
+    </div>
+
+    <div class="pillars-grid">
+      {pillars.map(({ index, Icon, zhTitle, enTitle, zhDesc, enDesc }) => (
+        <article class="pillar-card">
+          <div class="pillar-top">
+            <span class="pillar-no">{index}</span>
+            <span class="pillar-icon" aria-hidden="true"><Icon size={18} /></span>
+          </div>
+          <h3>
+            <span class="lang-zh">{zhTitle}</span>
+            <span class="lang-en">{enTitle}</span>
+          </h3>
+          <p>
+            <span class="lang-zh">{zhDesc}</span>
+            <span class="lang-en">{enDesc}</span>
+          </p>
+        </article>
+      ))}
+    </div>
   </section>
 
+  <!-- Education & Selected Honors -->
+  <section class="summary-section section-shell" data-reveal>
+    <div class="summary-grid">
+      <article class="edu-card">
+        <div class="card-top-row">
+          <span class="eyebrow">EDUCATION</span>
+          <GraduationCap size={20} class="muted-icon" />
+        </div>
+        <h3>
+          <span class="lang-zh">同济大学 · 机械工程与机器人学院</span>
+          <span class="lang-en">Tongji University · School of Mechanical Engineering &amp; Robotics</span>
+        </h3>
+        <p class="edu-major">
+          <span class="lang-zh">智能制造工程 · 工学学士在读 (2024.09 – 2028.06)</span>
+          <span class="lang-en">B.Eng. in Intelligent Manufacturing Engineering (2024.09 – 2028.06)</span>
+        </p>
+        <div class="edu-stats">
+          <div>
+            <strong>4.92 / 5.00</strong>
+            <span><span class="lang-zh">综合绩点</span><span class="lang-en">Cumulative GPA</span></span>
+          </div>
+          <div>
+            <strong>1 / 51</strong>
+            <span><span class="lang-zh">专业排名</span><span class="lang-en">Major Rank</span></span>
+          </div>
+          <div>
+            <strong>559</strong>
+            <span><span class="lang-zh">英语六级 CET-6</span><span class="lang-en">CET-6 Score</span></span>
+          </div>
+        </div>
+        <p class="edu-extra">
+          <span class="lang-zh">先修课程：上海创智学院《具身智能机器人系统》（优秀）、同济大学肿瘤学医工交叉前沿课程；同济大学人形机器人战队机械组成员；国豪书院资助赴香港理工大学暑期项目。</span>
+          <span class="lang-en">Additional training: Shanghai Innovation Institute "Embodied Intelligent Robot Systems" (Excellent); Tongji Oncology Med-Eng Frontier Course; Tongji Humanoid Robot Team (Mechanical); PolyU Summer Program (Guohao Scholarship).</span>
+        </p>
+      </article>
 
-  <section class="proof section-shell" data-reveal>
-    <div class="proof-copy"><span class="eyebrow">CURRENT SNAPSHOT</span><h2>一些阶段性的记录。</h2><p>包括课程、比赛和项目。以后有新的进展，我也会继续补在这里。</p></div>
-    <dl>
-      <div><dt>01</dt><dd>专业排名</dd><span>智能制造类</span></div>
-      <div><dt>5+</dt><dd>跨学科项目</dd><span>AI / 医学 / 机械</span></div>
-      <div><dt>国家级</dt><dd>创新项目</dd><span>项目负责人</span></div>
-      <div><dt>6</dt><dd>竞赛与荣誉</dd><span>持续更新</span></div>
-    </dl>
-  </section>
-
-  <section class="path section-shell" data-reveal>
-    <div class="path-index">MY PATH / 2024—NOW</div>
-    <div class="path-copy">
-      <span class="eyebrow">ABOUT THE PROCESS</span>
-      <h2>先理解问题，<br />再选择技术。</h2>
-      <p>我喜欢先弄清楚问题来自哪里，再决定该用模型、实验还是机械结构来解决。对我来说，过程是否讲得清、结果能不能复现，比模型名称更重要。</p>
-      <a href="/about">认识完整的我 <ArrowUpRight size={18} /></a>
+      <article class="honors-card">
+        <div class="card-top-row">
+          <span class="eyebrow">SELECTED HONORS</span>
+          <a class="cv-link" href="/resume">
+            <span class="lang-zh">完整简历</span>
+            <span class="lang-en">Full CV</span>
+            <ArrowRight size={14} />
+          </a>
+        </div>
+        <ul class="honors-list-home">
+          {honors.map((h) => (
+            <li>
+              <time>{h.year}</time>
+              <div>
+                <strong>
+                  <span class="lang-zh">{h.zh}</span>
+                  <span class="lang-en">{h.en}</span>
+                </strong>
+                <span>
+                  <span class="lang-zh">{h.orgZh}</span>
+                  <span class="lang-en">{h.orgEn}</span>
+                </span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </article>
     </div>
   </section>
 </MainLayout>
 
 <style>
+  .news-section {
+    padding-bottom: 36px;
+  }
 
-  .smed-feature{display:grid;grid-template-columns:1.4fr .7fr;gap:60px;align-items:center;padding-top:65px;padding-bottom:65px;border-top:1px solid var(--line)}.smed-feature h2{font:740 clamp(32px,4.5vw,60px)/1.08 var(--display);letter-spacing:-.045em;margin:15px 0 22px}.smed-feature p{max-width:730px;color:var(--muted);font-size:16px;line-height:1.8}.smed-feature small{display:block;max-width:720px;color:var(--muted);font-size:12px}.smed-links{display:flex;flex-direction:column;gap:12px}.smed-links a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 20px;border:1px solid var(--line);border-radius:10px;color:var(--acid);text-decoration:none}.smed-links a:first-child{background:var(--acid);color:var(--bg)}.smed-links a:hover{transform:translateY(-2px)}@media(max-width:760px){.smed-feature{grid-template-columns:1fr;gap:25px;padding-top:45px;padding-bottom:45px}}
+  .news-card {
+    padding: 26px 30px;
+    border-radius: 22px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    backdrop-filter: blur(14px);
+    box-shadow: var(--shadow-sm);
+  }
 
-  .proof{display:grid;grid-template-columns:.7fr 1.3fr;gap:70px;padding-top:110px;padding-bottom:110px;border-top:1px solid var(--line)}.proof-copy h2{margin:10px 0 20px;font:740 clamp(38px,5vw,68px)/1 var(--display);letter-spacing:-.055em}.proof-copy p{max-width:480px;color:var(--muted)}.proof dl{margin:0;display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}.proof dl div{min-height:170px;padding:22px;display:flex;flex-direction:column;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.proof dt{color:var(--acid);font:720 clamp(35px,4vw,58px)/1 var(--display);letter-spacing:-.05em}.proof dd{margin:auto 0 0;font-size:15px}.proof dl span{color:var(--muted);font:500 10px/1.5 var(--mono)}.path{position:relative;display:grid;grid-template-columns:.7fr 1.3fr;gap:70px;min-height:560px;padding-top:95px;padding-bottom:95px;border-top:1px solid var(--line);overflow:hidden}.path::after{content:"Y";position:absolute;right:-.04em;bottom:-.3em;color:rgba(201,255,95,.035);font:900 600px/1 var(--display);pointer-events:none}.path-index{font:500 10px/1.3 var(--mono);color:var(--muted);letter-spacing:.12em}.path-copy{position:relative;z-index:1}.path h2{margin:16px 0 28px;font:760 clamp(45px,7vw,92px)/.92 var(--display);letter-spacing:-.065em}.path p{max-width:700px;margin:0;color:var(--muted);font-size:18px;line-height:1.8}.path a{display:inline-flex;align-items:center;gap:8px;margin-top:30px;color:var(--acid);text-decoration:none;font-weight:650}.path a:hover{gap:13px}
-  @media(max-width:800px){.proof,.path{grid-template-columns:1fr;gap:35px;padding-top:75px;padding-bottom:75px}.proof dl div{min-height:140px}.path{min-height:auto}.path-index{display:none}}@media(max-width:480px){.proof dl{grid-template-columns:1fr 1fr}.proof dl div{padding:16px}.proof dt{font-size:36px}.proof dd{font-size:13px}}
+  .news-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .news-head h2 {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .news-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .news-list li {
+    display: grid;
+    grid-template-columns: 84px 1fr;
+    gap: 16px;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+    align-items: baseline;
+  }
+
+  .news-list time {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .news-list p {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+
+  .pillars-section {
+    padding-top: 32px;
+    padding-bottom: 56px;
+  }
+
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .pillar-card {
+    padding: 24px;
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .pillar-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+
+  .pillar-no {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .pillar-icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .pillar-card h3 {
+    margin: 0 0 10px;
+    font-family: var(--display);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .pillar-card p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--ink-2);
+    line-height: 1.7;
+  }
+
+  .summary-section {
+    padding-top: 16px;
+    padding-bottom: 48px;
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 18px;
+  }
+
+  .edu-card,
+  .honors-card {
+    padding: 28px;
+    border-radius: 22px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    backdrop-filter: blur(14px);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .card-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .muted-icon {
+    color: var(--muted);
+  }
+
+  .edu-card h3 {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .edu-major {
+    margin: 6px 0 0;
+    font-size: 14px;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .edu-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 20px 0;
+    padding: 14px;
+    border-radius: 16px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--line);
+  }
+
+  .edu-stats strong {
+    display: block;
+    font-family: var(--display);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .edu-stats span {
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  .edu-extra {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--ink-2);
+    line-height: 1.7;
+  }
+
+  .cv-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .cv-link:hover {
+    text-decoration: underline;
+  }
+
+  .honors-list-home {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .honors-list-home li {
+    display: grid;
+    grid-template-columns: 78px 1fr;
+    gap: 12px;
+    padding: 11px 0;
+    border-top: 1px solid var(--line);
+    align-items: baseline;
+  }
+
+  .honors-list-home time {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .honors-list-home strong {
+    display: block;
+    font-size: 13.8px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.45;
+  }
+
+  .honors-list-home span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 880px) {
+    .pillars-grid,
+    .summary-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .news-card,
+    .edu-card,
+    .honors-card {
+      padding: 20px;
+    }
+    .news-list li,
+    .honors-list-home li {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+    .edu-stats {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>

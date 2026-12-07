@@ -1,41 +1,506 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
-import { ArrowDownToLine, ArrowUpRight } from "@lucide/astro";
-const projects = [
-  ["/projects/lung-cancer-lm-prediction","肺癌脑膜转移预测系统","项目负责人 · 国家级项目 · 国创赛金奖"],
-  ["/projects/lstm-aero-engine-rul","航空发动机剩余寿命预测","第一主持人 · 国豪论坛学术汇报"],
-  ["/projects/3d-printing-ml","3D 打印质量研究与参数优化","核心成员 · 上海市创新创业项目"],
-  ["/projects/smart-veggie-packaging","叶菜洁净包装一体化机器","机械设计 · 上海市二等奖"],
+import { ArrowUpRight, Download, Mail, Printer } from "@lucide/astro";
+
+const researchList = [
+  {
+    period: "2026.09 – Present",
+    titleZh: "面向下肢外骨骼的多模态环境感知与助力决策研究",
+    titleEn: "Multimodal Terrain Perception & Assistive Mode Decision for Lower-Limb Exoskeletons",
+    roleZh: "项目负责人",
+    roleEn: "Project Lead",
+    bulletsZh: [
+      "构建“视觉地形感知—语音意图解析—有状态融合—模拟控制接口”软件流程，解决单帧建议与意图/环境不一致问题。",
+      "部署 Qwen3-VL 4-bit（RTX 5060 Laptop 中位时延 1.65s，峰值显存 3.37 GiB，30/30 JSON 格式通过）与 Qwen3-ASR（中位时延 0.335s，指令准确率 105/108 = 97.22%，60 条非指令语音 0 误触发）。",
+      "基于冻结 DINOv2-large（CLS + patch 均值拼接）与最多两帧历史因果分数平均，在 786 张/六组留出 OOF 地形三分类达 92.88%（730/786），110 张室外复评达 90.91%。"
+    ],
+    bulletsEn: [
+      "Built a vision-speech-stateful-fusion pipeline connecting terrain perception, voice intent, conflict resolution, and simulated control.",
+      "Benchmarked 4-bit Qwen3-VL (1.65s median latency, 3.37 GiB VRAM, 30/30 JSON schema pass) and Qwen3-ASR (0.335s median, 97.22% command accuracy, 0/60 false triggers).",
+      "Trained a 3-class terrain head on frozen DINOv2-large with causal temporal averaging, achieving 92.88% (730/786) 6-group leave-out OOF accuracy and 90.91% on 110 outdoor frames."
+    ],
+    href: "/projects/exoskeleton-multimodal"
+  },
+  {
+    period: "2025.09 – Present",
+    titleZh: "基于人工智能的肺癌脑膜转移 MRI 研究",
+    titleEn: "MRI-Based Lung Cancer Leptomeningeal Metastasis Prediction & Representation Adaptation",
+    roleZh: "项目负责人 · 国家级大学生创新创业计划",
+    roleEn: "Project Lead · National Innovation Program",
+    bulletsZh: [
+      "围绕 800 份 MRI 记录完成 RAS 方向统一、1 mm 网格重采样、脑掩膜裁剪、强度标准化与 24→72 轴向窗口扩展（224×224），基于 ConvNeXt-Tiny 开展五折分组交叉验证及 371 例阴性压力测试，五折批次宏 AUC 最高 0.7385。",
+      "基于 BrainSegFounder 预训练编码器开展脑 MRI 遮挡重建自监督适配（严格加载 126 个张量，92 体积训练 / 28 体积固定 patch 验证，10 轮验证重建 MSE 从 0.410164 降至 0.133108，优于 0.169353 零参照），并接入二类 Swin UNETR。",
+      "项目获中国国际大学生创新大赛校内选拔赛金奖、iCAN 创新创业大赛上海市二等奖。"
+    ],
+    bulletsEn: [
+      "Standardized 800 MRI records (RAS orientation, 1 mm resampling, brain-mask crop, 72 axial windows at 224×224) and ran 5-fold grouped CV with ConvNeXt-Tiny plus 371 negative stress tests (macro AUC up to 0.7385).",
+      "Adapted BrainSegFounder pretrained encoder via masked MRI reconstruction (126 tensors strictly loaded; 92 train / 28 fixed-patch val volumes; val MSE improved from 0.410164 to 0.133108 vs 0.169353 zero ref) and verified transfer into 2-class Swin UNETR.",
+      "Awarded Gold at Tongji selection for China Int'l College Innovation Competition and 2nd Prize at iCAN Shanghai."
+    ],
+    href: "/projects/lung-cancer-lm-prediction"
+  },
+  {
+    period: "2025.06 – 2025.11",
+    titleZh: "基于 LSTM 的航空发动机剩余寿命（RUL）预测",
+    titleEn: "Bi-LSTM & Self-Attention Aero-Engine Remaining Useful Life (RUL) Prediction",
+    roleZh: "第一作者 / 项目负责人",
+    roleEn: "First Author & Project Lead",
+    bulletsZh: [
+      "基于 NASA C-MAPSS 多传感器退化序列，提出融合特征重要性、时序单调性与信息增益的多维度传感器筛选方法，结合双向 LSTM 与自注意力机制开展消融及噪声鲁棒性实验。",
+      "改进 LSTM 模型在实验中取得 MSE=95.52、RMSE=9.77、MAE=7.31、R²=0.943（FD001 子集 MAE=10.95、RMSE=13.73、R²=0.8917），并基于 React + Flask 搭建可视化预测平台。",
+      "第一作者论文入选同济大学首届“国豪论坛”并作口头汇报。"
+    ],
+    bulletsEn: [
+      "Proposed a multi-criteria sensor selection pipeline (importance, monotonicity, info gain) with Bi-LSTM and self-attention on NASA C-MAPSS, supported by ablation and noise-robustness experiments.",
+      "Achieved RMSE=9.77, MAE=7.31, R²=0.943 on the improved LSTM benchmark (FD001 MAE=10.95, RMSE=13.73, R²=0.8917) with a React/Flask visualization interface.",
+      "First-author paper accepted for Oral Presentation at Tongji University Guohao Forum."
+    ],
+    href: "/projects/lstm-aero-engine-rul"
+  },
+  {
+    period: "2026",
+    titleZh: "EG4S20 FPGA 语音机器人与逐位定点算法验证",
+    titleEn: "FPGA Voice-Controlled Virtual Robot & Bit-Exact Fixed-Point Verification",
+    roleZh: "系统开发",
+    roleEn: "System Developer",
+    bulletsZh: [
+      "将 13 维 MFCC 信号处理转为定点 Verilog 逻辑，并通过 Python 整数镜像与 RTL 仿真逐位校验，在 16 帧、208 个实录系数上达到最大绝对差为 0；统一顶层综合 LUT 占用 6440/19600 (32.9%)。",
+      "集成 ES8388 音频采集、声纹验证、命令匹配、轨迹规划与定点 PID，通过 UART 驱动 Web Serial 数字孪生界面。"
+    ],
+    bulletsEn: [
+      "Implemented fixed-point 13-D MFCC in Verilog RTL on Anlogic EG4S20, verified bit-exact (0 max abs difference across 16 frames / 208 coefficients) against a Python integer mirror (32.9% LUT usage).",
+      "Integrated ES8388 audio capture, speaker verification, finite-vocabulary command FSM, trajectory limiter, fixed-point PID, and a Web Serial digital twin."
+    ],
+    href: "/projects/electronic-circuit"
+  },
+  {
+    period: "2025 – 2026",
+    titleZh: "叶菜洁净包装一体机（视觉反馈与机械执行）",
+    titleEn: "Automated Leafy Vegetable Cleaning & Packaging Machine",
+    roleZh: "机械结构与视觉集成",
+    roleEn: "Mechanical & Vision Integration",
+    bulletsZh: [
+      "围绕切割、夹紧定位、风刀去皮、视觉质检与传送包装完成结构设计与样机集成；利用 HSV 颜色分割检测残留黄叶比例并经 ESP32 状态机协调工位切换。",
+      "获 2026 年第十五届上海市大学生机械工程创新大赛二等奖。"
+    ],
+    bulletsEn: [
+      "Designed structural assemblies and ESP32 state-machine control integrating HSV color-segmentation quality inspection for automated cleaning and packaging.",
+      "Awarded 2nd Prize at the 15th Shanghai College Mechanical Engineering Innovation Design Competition."
+    ],
+    href: "/projects/smart-veggie-packaging"
+  }
+];
+
+const awards = [
+  { year: "2024–2026", zh: "本科生国家奖学金（连续两学年）", en: "National Scholarship (2024–2025 & 2025–2026)" },
+  { year: "2025", zh: "第五届国际奥林匹克互联网学科竞赛“理论力学”个人二等奖 · 团体三等奖", en: "5th Int'l Online Olympiad in Theoretical Mechanics (2nd Indiv. / 3rd Team)" },
+  { year: "2025", zh: "中国大学生数学竞赛（非数学 A 类）上海市一等奖", en: "Chinese Mathematics Competition (CMC) · Shanghai 1st Prize" },
+  { year: "2025", zh: "全国大学生统计建模竞赛上海市一等奖", en: "Chinese College Statistical Modeling Competition · Shanghai 1st Prize" },
+  { year: "2026", zh: "中国国际大学生创新大赛校内选拔赛金奖（国家级项目负责人）", en: "China Int'l College Innovation Competition · Campus Gold Award" },
+  { year: "2026", zh: "iCAN 大学生创新创业大赛上海市二等奖", en: "iCAN Innovation & Entrepreneurship Competition · Shanghai 2nd Prize" },
+  { year: "2026", zh: "第十五届上海市大学生机械工程创新大赛二等奖", en: "15th Shanghai Mechanical Engineering Innovation Design Competition · 2nd Prize" },
+  { year: "2025", zh: "外研社“理解当代中国”英语能力公开赛二等奖", en: "FLTRP 'Understanding Contemporary China' English Competition · 2nd Prize" }
 ];
 ---
-<MainLayout title="简历 · Yoyo" description="Yoyo 的教育、研究经历、荣誉与技能。">
-  <header class="cv-hero section-shell">
-    <div><span class="eyebrow">CURRICULUM VITAE / 2026</span><h1>Yoyo</h1><p>智能制造工程本科生 · AI 研究者 · 工程实践者</p></div>
-    <div class="cv-actions"><a class="button-primary" href="/resume/Yoyo_CV.pdf" download onclick="gtag('event', 'download_cv')">下载 PDF <ArrowDownToLine size={18} /></a><a class="button-secondary" href="/research">项目档案 <ArrowUpRight size={18} /></a></div>
-  </header>
 
-  <div class="cv-layout section-shell">
-    <aside class="cv-aside">
-      <section><span class="aside-label">PROFILE</span><p>同济大学机械工程与机器人学院，智能制造工程专业，关注医学影像 AI、时序预测与具身智能。</p></section>
-      <section><span class="aside-label">SKILLS</span><div class="skill-cloud"><span>Python</span><span>PyTorch</span><span>Deep Learning</span><span>Medical Imaging</span><span>Transformer</span><span>Computer Vision</span><span>SolidWorks</span><span>MATLAB</span></div></section>
-      <section><span class="aside-label">LINKS</span><a href="https://github.com/yoyo2985" target="_blank" rel="noopener">github.com/yoyo2985 <ArrowUpRight size={14} /></a></section>
-    </aside>
+<MainLayout title="学术简历 · 钟子悠" description="钟子悠 (Ziyou Zhong) 个人学术简历：教育背景、科研经历、获奖荣誉与技能。">
+  <div class="cv-container section-shell">
+    <header class="cv-header">
+      <div>
+        <span class="eyebrow">CURRICULUM VITAE</span>
+        <h1>
+          <span class="lang-zh">钟子悠 <small>Ziyou Zhong</small></span>
+          <span class="lang-en">Ziyou Zhong <small>钟子悠</small></span>
+        </h1>
+        <p class="cv-affiliation">
+          <span class="lang-zh">同济大学 · 机械工程与机器人学院 · 智能制造工程专业 2024级本科生</span>
+          <span class="lang-en">B.Eng. Candidate in Intelligent Manufacturing Engineering · School of Mechanical Engineering and Robotics, Tongji University</span>
+        </p>
+        <div class="cv-contact-row">
+          <a href="mailto:2452985@tongji.edu.cn"><Mail size={14} /> 2452985@tongji.edu.cn</a>
+          <a href="https://github.com/yoyo2985" target="_blank" rel="noopener noreferrer">github.com/yoyo2985 <ArrowUpRight size={13} /></a>
+          <span>https://yoyo2985.github.io</span>
+        </div>
+      </div>
 
-    <div class="cv-main">
-      <section class="cv-section" data-reveal><div class="section-no">01</div><div><span class="aside-label">EDUCATION</span><article class="cv-entry"><div><h2>同济大学</h2><p>机械工程与机器人学院 · 智能制造工程</p></div><time>2024—NOW</time></article><ul class="detail-list"><li>四学期绩点：5.0 / 5.0 / 4.88 / 4.78</li><li>智能制造类专业排名第一</li><li>2024—2025、2025—2026 学年国家奖学金</li></ul></div></section>
+      <div class="cv-actions no-print">
+        <a class="button-primary" href="/resume/Yoyo_CV.pdf" target="_blank" rel="noopener noreferrer" onclick="if(window.gtag)gtag('event', 'download_cv')">
+          <Download size={15} />
+          <span class="lang-zh">下载简历 PDF</span>
+          <span class="lang-en">Download CV (PDF)</span>
+        </a>
+        <button class="button-secondary" type="button" onclick="window.print()">
+          <Printer size={15} />
+          <span class="lang-zh">打印本页</span>
+          <span class="lang-en">Print Page</span>
+        </button>
+      </div>
+    </header>
 
-      <section class="cv-section" data-reveal><div class="section-no">02</div><div><span class="aside-label">RESEARCH & PROJECTS</span><div class="project-links">{projects.map(([href,title,meta]) => <a href={href}><div><h3>{title}</h3><p>{meta}</p></div><ArrowUpRight size={20} /></a>)}</div></div></section>
+    <div class="cv-body">
+      <section class="cv-block">
+        <h2>
+          <span class="lang-zh">教育背景</span>
+          <span class="lang-en">Education</span>
+        </h2>
+        <div class="edu-row">
+          <div>
+            <h3>
+              <span class="lang-zh">同济大学（Tongji University）</span>
+              <span class="lang-en">Tongji University, Shanghai, China</span>
+            </h3>
+            <p class="edu-sub">
+              <span class="lang-zh">机械工程与机器人学院 · 智能制造工程（工学学士）</span>
+              <span class="lang-en">B.Eng. in Intelligent Manufacturing Engineering, School of Mechanical Engineering and Robotics</span>
+            </p>
+          </div>
+          <time>2024.09 – 2028.06</time>
+        </div>
+        <ul class="cv-bullets">
+          <li>
+            <span class="lang-zh"><strong>学业成绩：</strong>综合 GPA 4.92 / 5.00，专业排名 <strong>1 / 51</strong>（四学期绩点：5.0 / 5.0 / 4.88 / 4.78）；连续两年获国家奖学金。</span>
+            <span class="lang-en"><strong>Academic Standing:</strong> Cumulative GPA 4.92 / 5.00, Rank <strong>1 / 51</strong> (semester GPAs: 5.0 / 5.0 / 4.88 / 4.78); 2× National Scholarship.</span>
+          </li>
+          <li>
+            <span class="lang-zh"><strong>核心课程：</strong>人工智能、工业大数据、控制工程基础、机械设计基础、电子电路设计、理论力学、材料力学、流体力学与液压传动、传感与测量系统、人因学、智能制造工艺等；修读上海创智学院《具身智能机器人系统》先修课程（优秀）及同济大学肿瘤学医工交叉前沿课程。</span>
+            <span class="lang-en"><strong>Coursework:</strong> Artificial Intelligence, Industrial Big Data, Control Engineering, Mechanical Design, Electronic Circuits, Theoretical &amp; Materials Mechanics, Sensing &amp; Measurement; SII Honors Course "Embodied Intelligent Robot Systems" (Excellent).</span>
+          </li>
+          <li>
+            <span class="lang-zh"><strong>英语水平：</strong>CET-6 (559 分)；外研社“理解当代中国”英语能力公开赛二等奖。</span>
+            <span class="lang-en"><strong>English:</strong> CET-6 (559); 2nd Prize, FLTRP "Understanding Contemporary China" English Competition.</span>
+          </li>
+        </ul>
+      </section>
 
-      <section class="cv-section" data-reveal><div class="section-no">03</div><div><span class="aside-label">AWARDS</span><div class="award-list"><article><time>2025</time><h3>国家奖学金</h3><p>2024—2025 学年度</p></article><article><time>2026</time><h3>国家奖学金</h3><p>2025—2026 学年度</p></article><article><time>2025</time><h3>中国大学生数学竞赛</h3><p>非数学 A 类 · 上海市一等奖</p></article><article><time>2025</time><h3>国际工程力学奥林匹克竞赛</h3><p>个人二等奖 · 团体三等奖</p></article><article><time>2025</time><h3>上海机械工程创新设计大赛</h3><p>上海市二等奖</p></article><article><time>2026</time><h3>国创赛校内选拔赛金奖</h3><p>国家级项目</p></article></div></div></section>
+      <section class="cv-block">
+        <h2>
+          <span class="lang-zh">科研与工程经历</span>
+          <span class="lang-en">Research &amp; Engineering Experience</span>
+        </h2>
+        <div class="research-entries">
+          {researchList.map((item) => (
+            <article class="cv-entry">
+              <div class="entry-head">
+                <div>
+                  <h3>
+                    <a href={item.href}>
+                      <span class="lang-zh">{item.titleZh}</span>
+                      <span class="lang-en">{item.titleEn}</span>
+                    </a>
+                  </h3>
+                  <span class="entry-role">
+                    <span class="lang-zh">{item.roleZh}</span>
+                    <span class="lang-en">{item.roleEn}</span>
+                  </span>
+                </div>
+                <time>{item.period}</time>
+              </div>
+              <ul class="cv-bullets">
+                {item.bulletsZh.map((bZh, idx) => (
+                  <li>
+                    <span class="lang-zh">{bZh}</span>
+                    <span class="lang-en">{item.bulletsEn[idx]}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </section>
 
-      <section class="cv-section" data-reveal><div class="section-no">04</div><div><span class="aside-label">OTHER EXPERIENCE</span><div class="experience-grid"><article><h3>具身智能机器人系统</h3><p>关注机器人感知、控制与智能系统融合。</p></article><article><h3>同济大学人形机器人战队</h3><p>机械组 · 参与结构设计与系统实践。</p></article><article><h3>外研社国才杯</h3><p>英语综合能力竞赛 · 银奖。</p></article></div></div></section>
+      <section class="cv-block">
+        <h2>
+          <span class="lang-zh">获奖与学术荣誉</span>
+          <span class="lang-en">Selected Honors &amp; Awards</span>
+        </h2>
+        <ul class="awards-grid">
+          {awards.map((a) => (
+            <li>
+              <time>{a.year}</time>
+              <span>
+                <span class="lang-zh">{a.zh}</span>
+                <span class="lang-en">{a.en}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="cv-block">
+        <h2>
+          <span class="lang-zh">专业技能与实践</span>
+          <span class="lang-en">Technical Skills &amp; Activities</span>
+        </h2>
+        <div class="skills-two-col">
+          <div class="skill-box">
+            <h3><span class="lang-zh">编程与算法工具</span><span class="lang-en">Software &amp; AI Stack</span></h3>
+            <p>Python, PyTorch, Verilog HDL, MATLAB, C/C++, Flask, React, Git, Linux</p>
+          </div>
+          <div class="skill-box">
+            <h3><span class="lang-zh">硬件与工程设计</span><span class="lang-en">Hardware &amp; Engineering</span></h3>
+            <p>EG4S20 FPGA (TangDynasty / ModelSim), ESP32, SolidWorks, AutoCAD</p>
+          </div>
+          <div class="skill-box">
+            <h3><span class="lang-zh">团队与学术交流</span><span class="lang-en">Leadership &amp; Exchange</span></h3>
+            <p>
+              <span class="lang-zh">同济大学人形机器人战队机械组成员；国豪书院资助赴香港理工大学“可持续发展的地球”暑期项目；班级团支部组织委员。</span>
+              <span class="lang-en">Tongji Humanoid Robot Team (Mechanical); PolyU "Sustainable Earth" Summer Program (Guohao Scholarship); Youth League Committee Member.</span>
+            </p>
+          </div>
+        </div>
+      </section>
     </div>
   </div>
 </MainLayout>
 
 <style>
-  .cv-hero{display:flex;justify-content:space-between;align-items:end;gap:35px;padding-top:165px;padding-bottom:70px;border-bottom:1px solid var(--line)}.cv-hero h1{margin:10px 0 0;font:800 clamp(80px,14vw,190px)/.8 var(--display);letter-spacing:-.085em}.cv-hero p{margin:30px 0 0;color:var(--muted);font-size:18px}.cv-actions{display:flex;gap:10px;flex-wrap:wrap}.cv-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(45px,8vw,110px);padding-top:70px;padding-bottom:120px}.cv-aside{position:sticky;top:110px;align-self:start}.cv-aside section{padding:0 0 25px;margin-bottom:25px;border-bottom:1px solid var(--line)}.aside-label{display:block;margin-bottom:13px;color:var(--acid);font:600 10px/1 var(--mono);letter-spacing:.14em}.cv-aside p{margin:0;color:var(--muted);font-size:14px}.skill-cloud{display:flex;flex-wrap:wrap;gap:6px}.skill-cloud span{padding:6px 8px;border:1px solid var(--line);border-radius:6px;color:var(--muted);font:500 9px var(--mono)}.cv-aside a{display:flex;align-items:center;gap:7px;color:var(--ink);text-decoration:none;font-size:13px}.cv-aside a:hover{color:var(--acid)}.cv-section{display:grid;grid-template-columns:45px 1fr;gap:22px;padding:0 0 75px;margin-bottom:70px;border-bottom:1px solid var(--line)}.section-no{color:var(--muted);font:600 10px var(--mono)}.cv-entry{display:flex;justify-content:space-between;gap:30px;margin-top:25px}.cv-entry h2{margin:0;font:720 40px/1 var(--display);letter-spacing:-.04em}.cv-entry p{margin:9px 0 0;color:var(--muted)}.cv-entry time,.award-list time{color:var(--cyan);font:600 10px var(--mono)}.detail-list{margin:30px 0 0;padding:0;list-style:none}.detail-list li{padding:11px 0;border-top:1px solid var(--line);color:var(--muted)}.detail-list li::before{content:"+";display:inline-block;width:24px;color:var(--acid);font-family:var(--mono)}.project-links{margin-top:20px;border-top:1px solid var(--line)}.project-links a{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none}.project-links h3{margin:0;font-size:18px}.project-links p{margin:4px 0 0;color:var(--muted);font-size:13px}.project-links svg{color:var(--acid);transition:.25s var(--ease)}.project-links a:hover svg{transform:translate(4px,-4px)}.award-list{border-top:1px solid var(--line)}.award-list article{display:grid;grid-template-columns:70px 1fr 1fr;gap:15px;align-items:center;padding:17px 0;border-bottom:1px solid var(--line)}.award-list h3,.award-list p{margin:0}.award-list h3{font-size:15px}.award-list p{color:var(--muted);font-size:13px}.experience-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}.experience-grid article{padding:20px;border:1px solid var(--line);border-radius:12px}.experience-grid h3{margin:0;font-size:15px}.experience-grid p{margin:10px 0 0;color:var(--muted);font-size:13px}
-  @media(max-width:800px){.cv-hero{display:block;padding-top:125px}.cv-actions{margin-top:30px}.cv-layout{grid-template-columns:1fr}.cv-aside{position:static;display:grid;grid-template-columns:repeat(2,1fr);gap:25px}.cv-section{grid-template-columns:30px 1fr}.experience-grid{grid-template-columns:1fr}}@media(max-width:520px){.cv-aside{grid-template-columns:1fr}.cv-entry{display:block}.cv-entry time{display:block;margin-top:10px}.award-list article{grid-template-columns:50px 1fr}.award-list p{grid-column:2}.cv-section{gap:10px}.cv-actions a{width:100%}}
-  @media(min-width:801px){.cv-layout{grid-template-columns:280px minmax(0,1fr)}}
-  .cv-aside p{font-size:16px;line-height:1.75}.cv-aside .aside-label{font-size:11px}.skill-cloud{gap:7px}.skill-cloud span{padding:7px 9px;font-size:11px}.cv-aside a{font-size:15px}
+  .cv-container {
+    padding-top: 112px;
+    padding-bottom: 64px;
+    max-width: 980px;
+  }
+
+  .cv-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding: 32px;
+    border-radius: 24px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    backdrop-filter: blur(14px);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .cv-header h1 {
+    margin: 10px 0 0;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(30px, 4vw, 42px);
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .cv-header h1 small {
+    font-size: 0.56em;
+    font-weight: 600;
+    color: var(--muted);
+    margin-left: 8px;
+  }
+
+  .cv-affiliation {
+    margin: 8px 0 0;
+    font-size: 15px;
+    color: var(--ink-2);
+    font-weight: 500;
+  }
+
+  .cv-contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 14px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .cv-contact-row a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .cv-contact-row a:hover {
+    text-decoration: underline;
+  }
+
+  .cv-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .cv-body {
+    margin-top: 20px;
+    display: grid;
+    gap: 18px;
+  }
+
+  .cv-block {
+    padding: 28px 32px;
+    border-radius: 22px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .cv-block > h2 {
+    margin: 0 0 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--display);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .edu-row,
+  .entry-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .edu-row h3,
+  .entry-head h3 {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .entry-head h3 a {
+    text-decoration: none;
+  }
+
+  .entry-head h3 a:hover {
+    color: var(--accent);
+  }
+
+  .edu-sub {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+
+  .entry-role {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .edu-row time,
+  .entry-head time {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .research-entries {
+    display: grid;
+    gap: 22px;
+  }
+
+  .cv-entry + .cv-entry {
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+
+  .cv-bullets {
+    margin: 10px 0 0;
+    padding-left: 18px;
+    color: var(--ink-2);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .cv-bullets li + li {
+    margin-top: 6px;
+  }
+
+  .awards-grid {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 10px;
+  }
+
+  .awards-grid li {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 14px;
+    align-items: baseline;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+
+  .awards-grid time {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .skills-two-col {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .skill-box {
+    padding: 16px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--bg-subtle);
+  }
+
+  .skill-box h3 {
+    margin: 0 0 6px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .skill-box p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 760px) {
+    .cv-container {
+      padding-top: 92px;
+    }
+    .cv-header,
+    .cv-block {
+      padding: 20px;
+    }
+    .skills-two-col {
+      grid-template-columns: 1fr;
+    }
+    .awards-grid li {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+  }
+
+  @media print {
+    .cv-container {
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+    }
+    .cv-header,
+    .cv-block {
+      box-shadow: none !important;
+      border-color: #cbd5e1 !important;
+      padding: 16px 20px !important;
+      break-inside: avoid;
+    }
+  }
 </style>
