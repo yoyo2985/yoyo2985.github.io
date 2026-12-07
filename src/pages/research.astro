@@ -167,6 +167,25 @@ const projects = [
     tags: ["Python", "MATLAB", "Optimization"],
     Icon: Sigma,
   },
+  {
+    href: "/projects/turning-geometry",
+    category: "modeling",
+    number: "10",
+    year: "2026",
+    titleZh: "刀具几何实验室（三维切削角度与受力交互模型）",
+    titleEn: "Cutting Geometry Lab (3D Interactive Turning Tool Model)",
+    descZh:
+      "基于参数化平面交集构建三维车刀教学模型，覆盖 324 组角度验证、参考平面切换、动态切削力方向展示，并支持单文件离线运行与 Blender 导出。",
+    descEn:
+      "Parametric 3D turning-tool educational simulator verified across 324 angle combinations, featuring reference-plane toggles, force visualization, and offline HTML export.",
+    roleZh: "几何建模与交互开发",
+    roleEn: "Geometry & Web Dev",
+    resultZh: "在线三维实验室 · 支持离线版",
+    resultEn: "3D Interactive Lab",
+    tags: ["Blender", "Three.js", "Manufacturing"],
+    Icon: Cog,
+    demoHref: "/turning-lab/index.html",
+  },
 ];
 ---
 
@@ -179,13 +198,13 @@ const projects = [
     </h1>
     <p class="hero-sub">
       <span class="lang-zh">涵盖多模态具身感知、医学影像深度学习、时序退化建模、FPGA 定点硬件验证与智能制造系统，每个项目均包含问题定义、实验记录与可复现验证。</span>
-      <span class="lang-en">Nine documented research and engineering projects across multimodal embodied perception, medical imaging AI, temporal modeling, FPGA verification, and intelligent manufacturing.</span>
+      <span class="lang-en">Ten documented research and engineering projects across multimodal embodied perception, medical imaging AI, temporal modeling, FPGA verification, and intelligent manufacturing.</span>
     </p>
 
     <div class="filter-bar" data-project-filters role="group" aria-label="Filter projects">
       <button class="active" data-filter="all" type="button">
         <span class="lang-zh">全部</span><span class="lang-en">All</span>
-        <span>09</span>
+        <span>10</span>
       </button>
       <button data-filter="embodied" type="button">
         <span class="lang-zh">具身感知与硬件控制</span><span class="lang-en">Embodied &amp; Robotics</span>
@@ -197,7 +216,7 @@ const projects = [
       </button>
       <button data-filter="modeling" type="button">
         <span class="lang-zh">制造仿真与机械建模</span><span class="lang-en">Manufacturing &amp; Modeling</span>
-        <span>03</span>
+        <span>04</span>
       </button>
     </div>
   </section>

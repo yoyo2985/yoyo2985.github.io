@@ -18,7 +18,8 @@
     '/projects/shuweibei-mathmodel': ['数维杯数学建模 · 钟子悠', 'Mathematical Modeling · Ziyou Zhong'],
     '/projects/smart-veggie-packaging': ['叶菜洁净包装一体机 · 钟子悠', 'Smart Veggie Packaging · Ziyou Zhong'],
     '/projects/electronic-circuit': ['FPGA 语音机器人闭环控制 · 钟子悠', 'FPGA Voice Robot · Ziyou Zhong'],
-    '/projects/smed-workbench': ['机床 SMED 与排产仿真 · 钟子悠', 'SMED & FMS Workbench · Ziyou Zhong']
+    '/projects/smed-workbench': ['机床 SMED 与排产仿真 · 钟子悠', 'SMED & FMS Workbench · Ziyou Zhong'],
+    '/projects/turning-geometry': ['刀具几何实验室 · 钟子悠', 'Cutting Geometry Lab · Ziyou Zhong']
   };
 
   const themeLabels = {
