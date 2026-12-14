@@ -20,6 +20,7 @@ const stages = [
       <p class="intro">我主要负责机床 SMED：把刀具、工装、找正、试切与首件批准串成可观察的过程，再将换型时间和准备资源交给生产计划与未来布局分析。</p>
       <div class="actions"><a href="/smed/index.html" data-astro-reload>打开交互工作台 <ArrowUpRight size={18} /></a><a href={repo} target="_blank" rel="noopener noreferrer">GitHub 源码 <ArrowUpRight size={18} /></a><a href="https://yoyo2985.github.io/smed-workbench/" target="_blank" rel="noopener noreferrer">独立演示站 <ArrowUpRight size={18} /></a></div>
     </header>
+    <a class="demo-link" href="/projects/smed-3d">在三维车间体验十步快速换型 →</a>
     <section><span class="eyebrow">MY ROLE</span><h2>关注机床停下之后，也关注停下之前。</h2><p>工作重点包括换型边界与记录口径、内外部作业分离、首件反复原因、共享调试员与准备站，以及标准作业和换型参数的交接。人因观察关注寻找、搬运、弯腰、探身与辨识负担，避免仅依靠加快动作取得表面改善。</p></section>
     <section><span class="eyebrow">WORKFLOW</span><h2>从动作到订单，保留中间的约束。</h2><div class="layers">{stages.map(([index,title,desc]) => <div><small>{index}</small><h3>{title}</h3><p>{desc}</p></div>)}</div></section>
     <section><span class="eyebrow">INTERACTIVE PROTOTYPE</span><h2>用情景比较，检验直觉。</h2><p>工作台提供四种安排：假设现状、SMED、同配置优先与在制释放，以及准备支持和运输改变。机床、调试员、准备站、转运和首件检测共享有限资源；在制减少时，也同时检查投放前等待与订单完成时间。</p><dl class="metrics"><div><dt>32</dt><dd>完全合成订单</dd></div><div><dt>4</dt><dd>对比情景</dd></div><div><dt>8周</dt><dd>通用执行安排</dd></div></dl><p>此外包含配对重复、参数敏感性、设备时间线、现场事件与动作采集，以及在浏览器本地保存和主动导出备份。</p><a class="demo-link" href="/smed/index.html" data-astro-reload>打开 SMED 工作台 →</a></section>

@@ -1,0 +1,86 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import { ArrowUpRight, Download } from "@lucide/astro";
+const scenes = [
+  {
+    image: "model", title: "换工序时，哪些零件可以留在机床上？",
+    en: "What stays on the machine?",
+    zh: "两套工装来自 39 个 STEP 分件。OP10 用侧挡和端挡定位，OP20 在工件翻面后用圆销和削边销定位。在爆炸视图里隐藏工件，就能看到两种方案共用的底座、托盘和各自的定位件。",
+    text: "The two assemblies use 39 STEP parts. OP10 uses side and end stops. After the workpiece is flipped, OP20 uses a round pin and a relieved pin. Hide the workpiece in the exploded view to see which parts change and which stay in place.",
+    alt: "OP10 工件、夹具、模块板与托盘的分层爆炸图"
+  },
+  {
+    image: "human", title: "工作台升高后，操作员还要弯多少腰？",
+    en: "How does bench height affect posture?",
+    zh: "在固定站位下，将整备台从 70 cm 调到 100 cm，观察躯干前倾和手臂姿态的变化。右侧地图记录本次虚拟行走路线。姿态角由模型预设，实际工效风险仍需现场测量。",
+    text: "Raise the bench from 70 to 100 cm and watch the operator’s trunk and arms from the same stance. The map traces your route. The posture angles are illustrative and require on-site measurements for ergonomic assessment.",
+    alt: "整备台旁操作员的躯干前倾示意与虚拟行走轨迹"
+  }
+];
+---
+<MainLayout title="SMED LAB · 机床快速换型三维虚拟实验室 · 钟子悠" description="在三维机加工车间体验十步换型，拆解 OP10 与 OP20 工装，比较传统装夹与模块快换，观察人因工效。">
+  <article class="section-shell lab">
+    <a class="back" href="/research/#smed-3d">
+      <span class="lang-zh">← 科研与工程项目档案</span><span class="lang-en">← Research &amp; Engineering Archive</span>
+    </a>
+    <header>
+      <div>
+        <span class="eyebrow">SMED LAB / 2026</span>
+        <h1><span class="lang-zh">机床快速换型<br />三维虚拟实验室</span><span class="lang-en">3D Machine Tool Changeover Lab</span></h1>
+        <p>
+          <span class="lang-zh">从上批末件完成到下批首件签认，哪些工作必须停机做？走进虚拟车间，亲手拆下 OP10 工装、装上 OP20 模块，再对照传统流程，看看时间省在了哪里。</span>
+          <span class="lang-en">Which tasks require machine downtime? Step into the workshop, remove the OP10 fixture and install the OP20 module. Compare the two workflows from the last part of one batch to first-article approval for the next.</span>
+        </p>
+        <div class="actions">
+          <a class="primary" href="/smed-3d/" data-astro-reload>
+            <span class="lang-zh">进入三维车间</span><span class="lang-en">Launch lab (中文)</span><ArrowUpRight size={17} />
+          </a>
+          <a href="/smed-3d/index.html" download="SMED-Lab.html" data-astro-reload>
+            <span class="lang-zh">下载离线版</span><span class="lang-en">Offline HTML</span><Download size={16} />
+          </a>
+        </div>
+        <small><span class="lang-zh">建议使用电脑浏览器。WASD 移动，鼠标拖动视角，E 交互，F 拆解。</span><span class="lang-en">Desktop recommended. Move with WASD, drag to look around, press E to interact and F to inspect the fixture.</span></small>
+      </div>
+      <a class="preview" href="/smed-3d/" data-astro-reload><img src="/smed-3d/workshop.jpg" width="1440" height="900" alt="第一人称虚拟车间，点击进入换型实验室" /></a>
+    </header>
+    {scenes.map((scene, i) => (
+      <section>
+        <div>
+          <span class="eyebrow">{i ? "02 / ERGONOMICS" : "01 / FIXTURES"}</span>
+          <h2><span class="lang-zh">{scene.title}</span><span class="lang-en">{scene.en}</span></h2>
+          <p><span class="lang-zh">{scene.zh}</span><span class="lang-en">{scene.text}</span></p>
+        </div>
+        <img src={`/smed-3d/${scene.image}.jpg`} loading="lazy" width="1440" height="900" alt={scene.alt} />
+      </section>
+    ))}
+    <footer>
+      <span class="eyebrow">03 / CHANGEOVER TIME</span>
+      <h2><span class="lang-zh">算例中的 28 分钟省在哪？</span><span class="lang-en">Where do the 28 minutes go?</span></h2>
+      <p class="lang-zh">课程算例假设没有排队和返调。提前备料节省 16 分钟，模块快换节省 7 分钟，填单与试切并行再省 5 分钟。首件签认历时从 77 分钟降至 49 分钟。机床与快锁动作是教学示意，实际节时和定位精度有待实机验证。</p>
+      <p class="lang-en">The teaching example assumes no queues or rework. Preparing materials in advance saves 16 minutes, modular tooling saves 7, and filling out paperwork during the trial cut saves 5. Time to approval falls from 77 to 49 minutes. Machine and locking motions are illustrative. Actual savings and positioning accuracy require shop-floor validation.</p>
+      <a href="/projects/smed-workbench/"><span class="lang-zh">继续了解 SMED 与有限资源排产仿真 →</span><span class="lang-en">Explore the SMED scheduling workbench →</span></a>
+    </footer>
+  </article>
+</MainLayout>
+<style>
+  .lab { padding-block: 120px 90px; }
+  a { text-decoration: none; color: var(--accent); font-weight: 600; }
+  .back, small { color: var(--muted); font-size: 13px; }
+  header, section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(24px, 5vw, 72px); align-items: center; padding-block: 52px; }
+  section, footer { border-top: 1px solid var(--line); }
+  h1, h2 { color: var(--ink); font-family: var(--display); font-weight: 800; line-height: 1.18; letter-spacing: -.035em; margin: 16px 0; }
+  h1 { font-size: clamp(36px, 4.1vw, 58px); }
+  h2 { font-size: clamp(26px, 2.5vw, 36px); }
+  p { max-width: 780px; color: var(--ink-2); line-height: 1.85; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 24px 0 14px; }
+  .actions a { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--accent-border); border-radius: 10px; padding: 12px 16px; font-size: 14px; }
+  .primary { background: var(--accent); color: var(--bg); }
+  a:hover { text-decoration: underline; }
+  img { width: 100%; height: auto; border-radius: 16px; box-shadow: var(--shadow-lg); }
+  footer { padding-top: 44px; }
+  footer a { display: inline-block; margin-top: 20px; }
+  @media (max-width: 820px) {
+    header, section { grid-template-columns: minmax(0, 1fr); padding-block: 32px; }
+    .lab { padding-block: 100px 60px; }
+  }
+</style>
